@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Captain play app</title>
+<meta name="theme-color" content="#22a860">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Captain">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--field:light-dark(#22a860,#0f5a34);--field2:light-dark(#2fbf71,#13703f);--card:light-dark(#ffffff,#132019);--ink:light-dark(#10231a,#eaf7ef);--soft:light-dark(#4a6457,#a9c7b6);--pink:#ff3d7f;--sun:#ffd23f;--line:light-dark(#dcebe2,#24392d);--chip:light-dark(#eef8f2,#1b2c23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--field);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{background-image:repeating-linear-gradient(90deg,var(--field) 0 80px,var(--field2) 80px 160px)}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:44px}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(16px,4vw) 40px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1fr) 440px;align-items:start}}
+.side{color:#fff}
+.side h1{font-size:clamp(36px,6vw,52px);color:#fff}
+.side p{max-width:34em;color:#e9fff2}
+.side ul{padding-left:1.1em;color:#e9fff2}
+.side small{display:block;margin-top:12px;color:#cfeedd;font-size:13px}
+.phone{background:var(--card);border-radius:32px;box-shadow:0 18px 0 rgba(0,0,0,.18);overflow:hidden;min-height:640px;display:flex;flex-direction:column}
+.top{background:var(--pink);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px}
+.top .badge{width:48px;height:48px;flex:none}
+.top b{display:block;font-family:"Baloo 2";font-size:22px;line-height:1}
+.top span{font-size:14px;opacity:.95}
+.xp{height:10px;background:rgba(255,255,255,.35);border-radius:9px;margin-top:6px;overflow:hidden}
+.xp i{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .6s}
+.scr{padding:18px;flex:1;display:flex;flex-direction:column;gap:14px}
+.big{background:var(--pink);color:#fff;font-family:"Baloo 2";font-size:24px;padding:14px 18px;width:100%;box-shadow:0 5px 0 #c9245a}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #c9245a}
+.ghost{background:var(--chip);color:var(--ink);padding:10px 14px;font-weight:800}
+.lbl{font-weight:800;font-size:15px;color:var(--soft);margin:4px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--chip);color:var(--ink);padding:8px 14px;font-weight:800;border:2px solid transparent}
+.chip[aria-pressed=true]{background:var(--sun);color:#10231a;border-color:#e0b000}
+.step{display:flex;align-items:center;gap:14px}
+.step button{width:48px;font-size:24px;font-weight:800;background:var(--chip);color:var(--ink)}
+.step output{font-family:"Baloo 2";font-size:34px;min-width:2ch;text-align:center}
+.drop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.drop div{background:var(--chip);border-radius:14px;padding:10px;font-weight:800;font-size:14px;line-height:1.2}
+.drop div em{display:block;font-style:normal;color:var(--pink);font-size:13px}
+.card{border:2px solid var(--line);border-radius:20px;padding:16px}
+.card h2{font-size:32px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.meta span{background:var(--chip);border-radius:9px;padding:2px 9px;font-size:13px;font-weight:800}
+ol{margin:6px 0 0;padding-left:1.2em}ol li{margin:4px 0}
+.clock{text-align:center;padding:8px 0}
+.clock .n{font-family:"Baloo 2";font-size:clamp(72px,22vw,110px);line-height:1;color:var(--pink)}
+.clock .call{font-family:"Baloo 2";font-size:28px;min-height:1.2em}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.faces button{background:var(--chip);color:var(--ink);padding:10px 4px;font-weight:800;font-size:14px}
+.faces button[aria-pressed=true]{background:var(--sun);color:#10231a}
+.faces svg{display:block;margin:0 auto 4px}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badges figure{margin:0;width:76px;text-align:center;font-size:12px;font-weight:800;line-height:1.15}
+.badges figure.off{opacity:.3}
+.win{text-align:center}
+.win h2{font-size:40px;color:var(--pink)}
+.note{font-size:13px;color:var(--soft)}
+.toggle{display:flex;align-items:center;gap:8px;font-weight:800}
+.toggle input{width:22px;height:22px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pop{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+
+.mix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dial{background:var(--chip);color:var(--ink);border-radius:20px;padding:12px;text-align:left;display:grid;gap:4px;border:3px solid transparent;min-height:112px;align-content:start}
+.dial[aria-expanded=true]{border-color:var(--pink);background:var(--card)}
+.dial svg{width:34px;height:34px}
+.dial small{font-weight:800;color:var(--soft);font-size:13px}
+.dial b{font-family:"Baloo 2";font-size:20px;line-height:1.05}
+.meter{display:flex;gap:3px;margin-top:4px}.meter i{flex:1;height:6px;border-radius:3px;background:var(--line)}.meter i.on{background:var(--pink)}
+.panel{border:2px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt button{background:var(--chip);color:var(--ink);padding:10px;text-align:left;font-weight:800;border:2px solid transparent;line-height:1.2}
+.opt button span{display:block;font-weight:600;font-size:13px;color:var(--soft)}
+.opt button[aria-pressed=true]{background:var(--sun);color:#10231a;border-color:#e0b000}.opt button[aria-pressed=true] span{color:#5a4a00}
+.tri{display:flex;gap:6px;flex-wrap:wrap}.tri button{flex:1;background:var(--chip);color:var(--ink);padding:8px 6px;font-weight:800;font-size:14px;border:2px solid transparent}
+.tri button[aria-pressed=true]{background:var(--sun);color:#10231a;border-color:#e0b000}
+.reel{height:64px;overflow:hidden;border-radius:16px;background:#10231a;color:var(--sun);font-family:"Baloo 2";font-size:30px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 10px}
+.pl{display:grid;gap:8px}
+.pl div{display:flex;gap:10px;align-items:center;background:var(--chip);border-radius:14px;padding:10px 12px;flex-wrap:wrap}
+.pl div em{font-style:normal;font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;flex:none}
+.pl div b{flex:1;font-family:"Baloo 2";font-size:19px;line-height:1.1}
+.pl div span{font-size:13px;color:var(--soft);flex:none}
+.pl .now{outline:3px solid var(--sun)}
+.e1{background:#c9f0da;color:#0d4a2b}.e2{background:#ffe7a3;color:#5a4400}.e3{background:#ffc2d6;color:#8a1238}
+.twist{background:var(--sun);color:#10231a;border-radius:12px;padding:8px 10px;font-weight:700;font-size:14px;margin:8px 0 0}
+
+input:not([type=checkbox]),textarea{font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;width:100%;min-height:44px}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+textarea{resize:vertical}
+details summary{list-style:none;margin:0}details summary::-webkit-details-marker{display:none}
+details[open]>summary{margin-bottom:6px}
+.wa{display:block;text-align:center;text-decoration:none;background:#1fa855;box-shadow:0 5px 0 #13753a;border-radius:16px}
+.big[disabled]{opacity:.45;box-shadow:none}
+.pl div .ghost{flex:none;padding:6px 12px;min-height:36px}
+
+.dial.wide{grid-column:1/-1;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;min-height:0}
+.dial.wide svg{grid-row:span 3}
+.ul{margin:6px 0 0;padding-left:1.1em}.ul li{margin:4px 0}
+.tip{background:#fff1f5;color:#8a1238;border-radius:12px;padding:8px 10px;font-weight:700;font-size:14px;margin:0}
+.stars{color:#e0a800;letter-spacing:1px;font-size:15px}
+.checks{display:grid;gap:6px;margin-top:8px}.ck{display:flex;gap:10px;align-items:flex-start;font-weight:600}.ck input{width:22px;height:22px;flex:none;margin-top:2px}
+.ck input:checked+span{color:var(--soft)}
+select{font:16px Nunito,system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px;min-height:44px}
+.ghost.mini{padding:4px 10px;min-height:32px;font-size:13px}
+.tabs .chip{font-size:14px}
+.pl div p{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="side">
+<h1>Captain: the kid runs the game</h1>
+<p>A prototype to hand to kids and the adults around them. Set five dials, who's leading, the space, the time, the crew and the content, and Captain builds the plan. That can be a fun playlist, a pickup game, a match or a full tournament, called out by voice. There are kits for play streets, apartment complexes and schools, parent-approved squads, local tips from families, a girls play guide, a play call, a blocker log, and a sport explorer with pathways and careers.</p>
+<ul>
+<li>Watch whether a kid opens it again tomorrow without being asked.</li>
+<li>See which dials each kind of leader actually changes.</li>
+<li>See which blockers come up most, and how many play calls end with kids turning up.</li>
+</ul>
+<small>Sample captain, games, votes and replies for testing. Everything is saved only on this phone; nothing is sent anywhere.</small>
+</section>
+<main class="phone" aria-live="polite">
+<header class="top">
+<svg class="badge" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffd23f"/><path d="M12 30l4-14 8 8 8-8 4 14z" fill="#ff3d7f"/><rect x="12" y="30" width="24" height="5" rx="2" fill="#c9245a"/></svg>
+<div style="flex:1"><b id="cname">Captain</b><span id="clevel">Level 1</span><div class="xp"><i id="xpbar" style="width:0%"></i></div></div>
+</header>
+<div class="scr" id="scr"></div>
+</main>
+</div>
+<script>
+{
+// ================= Library =================
+// fam: fun | indian | ball | racket | other. io: [indoor ok, outdoor ok]. size: 1 small, 2 medium, 3 big.
+// proper: needs a marked court, net, hoop or table. gear: 0 none, 1 a little, 2 full kit.
+// e: energy 1-3. k: skill 1-3. modes: fun, pickup, match, tourney. team: players a side for team play.
+const G=[
+{id:"freeze",name:"Freeze frame",fam:"fun",min:3,io:[1,1],size:1,gear:0,e:2,k:1,ages:[5,12],modes:["fun"],steps:["Everyone moves or dances around the space.","When Captain shouts Freeze, hold still like a statue.","Anyone who wobbles does 5 jumps, then joins back."],twist:"Freeze in the pose Captain calls: tree, rocket, crab.",secs:45,calls:["Freeze!","Go!","Freeze!","Move like a robot","Freeze!","Move like a cat"]},
+{id:"sharks",name:"Sharks and minnows",fam:"fun",min:6,io:[0,1],size:3,gear:0,e:3,k:2,ages:[7,14],modes:["fun","pickup"],steps:["One shark stands in the middle. Everyone else is a minnow on one side.","When Captain says Swim, minnows run to the other side.","Tagged minnows become sharks. Last minnow wins."],twist:"Minnows must hop on one leg for the last crossing.",secs:40,calls:["Swim!","Sharks, get ready","Swim!"]},
+{id:"lava",name:"Floor is lava",fam:"fun",min:2,io:[1,0],size:1,gear:0,e:2,k:1,ages:[5,11],modes:["fun"],steps:["Pick safe spots: cushions, mats, chairs that won't tip.","When Captain says Lava, get off the floor in 5 seconds.","Last one on the floor does a silly dance."],twist:"Only 3 seconds, and no spot twice in a row.",secs:40,calls:["Lava!","Floor is safe","Lava!","Lava! One foot down"]},
+{id:"potato",name:"Hot potato pass",fam:"fun",min:4,io:[1,1],size:1,gear:1,gt:"A ball",e:1,k:1,ages:[5,14],modes:["fun"],steps:["Stand in a circle with one ball.","Pass fast. Don't hold it.","When Captain says Stop, whoever holds it sits out one round."],twist:"Pass only with your weaker hand.",secs:30,calls:["Pass!","Faster!","Switch direction!","Stop!"],quiet:1},
+{id:"mirror",name:"Mirror me",fam:"fun",min:2,io:[1,1],size:1,gear:0,e:1,k:1,ages:[5,12],modes:["fun"],steps:["Pair up and face each other.","One leads slow moves, the other copies like a mirror.","Captain calls Switch to change who leads."],twist:"No one says who leads. Can anyone spot the leader?",secs:45,calls:["Switch!","Go slower","Switch!","Make it big"],quiet:1},
+{id:"says",name:"Captain says",fam:"fun",min:3,io:[1,1],size:1,gear:0,e:2,k:1,ages:[5,11],modes:["fun"],steps:["Line up facing Captain.","Do the move only if Captain says Captain says first.","Get it wrong and do 3 squats, then you're back in."],twist:"Captain speeds up after every 3 moves.",secs:60,calls:["Captain says touch your toes","Jump!","Captain says hop on one leg","Captain says star jump","Sit down!"]},
+{id:"relay",name:"Animal relay",fam:"fun",min:4,io:[1,1],size:2,gear:0,e:3,k:1,ages:[5,13],modes:["fun","pickup"],steps:["Split into two teams at one end.","Captain calls an animal. Move like it to the far end and back.","Tag the next teammate. First team done wins."],twist:"There as one animal, back as another.",secs:60,calls:["Bear crawl!","Frog jumps!","Crab walk!","Kangaroo hops!"]},
+{id:"keepup",name:"Keep it up",fam:"fun",min:2,io:[1,1],size:1,gear:1,gt:"A ball or balloon",e:2,k:2,ages:[7,14],modes:["fun"],steps:["Stand close in a group.","Keep the ball in the air with hands, knees or feet.","Count touches out loud. Beat your best score."],twist:"Feet and knees only. Nobody touches it twice in a row.",secs:45,calls:["Count out loud!","Only knees and feet!","Only heads and hands!"],quiet:1},
+{id:"corners",name:"Four corners",fam:"fun",min:5,io:[1,1],size:2,gear:0,e:2,k:1,ages:[5,12],modes:["fun"],steps:["Name four corners: Red, Blue, Green, Yellow.","Everyone tiptoes to a corner while Captain counts to 10.","Captain calls a corner. Players there do 5 jumps, then go again."],twist:"Move between corners only by skipping.",secs:45,calls:["Move to a corner!","Red corner!","Move!","Yellow corner!"]},
+{id:"statues",name:"Statue museum",fam:"fun",min:3,io:[1,1],size:1,gear:0,e:1,k:1,ages:[5,12],modes:["fun"],steps:["Everyone is a statue. One player is the guard.","When the guard turns away, statues creep closer.","If the guard sees you move, go back to the start."],twist:"Statues hold a balance pose on one leg.",secs:45,calls:["Guard turns away!","Guard looks!","Creep!","Freeze!"],quiet:1},
+{id:"yoga",name:"Animal yoga",fam:"fun",min:1,io:[1,1],size:1,gear:0,e:1,k:1,ages:[5,14],modes:["fun"],steps:["Spread out with room for your arms.","Captain calls an animal. Hold its pose and breathe slowly.","Hold still for 10 seconds, then shake it out."],twist:"Hold each pose for 20 seconds with eyes closed.",secs:50,calls:["Cat stretch!","Tree pose!","Cobra!","Flamingo, one leg!","Shake it out"],quiet:1},
+{id:"chain",name:"Chain tag",fam:"fun",min:6,io:[0,1],size:3,gear:0,e:3,k:2,ages:[8,14],modes:["fun","pickup"],steps:["One chaser starts. Tagged players hold hands with the chaser.","The chain keeps growing and must stay joined.","Last free player starts the next chain."],twist:"Chains of 4 split in two and hunt separately.",secs:60,calls:["Chain, go!","Stay joined!","Split when you're four!"]},
+{id:"robot",name:"Robot sprints",fam:"fun",min:2,io:[1,1],size:2,gear:0,e:3,k:1,ages:[5,14],modes:["fun"],steps:["Line up at one end. Captain is the controller.","Captain calls Fast, Slow, Reverse or Stop.","Wrong move? Back to the start line."],twist:"Add Turbo: sprint flat out for 3 seconds.",secs:45,calls:["Fast!","Slow!","Stop!","Reverse!","Fast!","Stop!"]},
+// Indian games
+{id:"khokho",name:"Kho-kho",fam:"indian",sport:1,min:8,team:7,io:[0,1],size:2,gear:0,e:3,k:2,ages:[7,14],modes:["fun","pickup","match","tourney"],steps:["Chasers sit in a line, facing opposite ways. One chaser is up.","The chaser taps a sitting teammate on the back and says Kho to swap.","Runners dodge. Count how long they last, then teams switch."],twist:"Runners must stay inside a smaller box.",drills:["Kho relay: sit, tap, swap, sprint, 5 times each.","Dodge box: one chaser, three runners, 30 seconds."],secs:60,calls:["Kho!","Switch sides!","Runners, spread out!"],cool:4},
+{id:"kabaddi",name:"Kabaddi (touch version)",fam:"indian",sport:1,min:6,team:5,io:[1,1],size:2,gear:0,e:3,k:2,ages:[8,14],modes:["fun","pickup","match","tourney"],steps:["Two teams, one each side of a middle line.","A raider crosses, saying kabaddi without taking a breath, and tries to touch defenders.","Defenders tag the raider back before they get home. For kids, touch only, no tackling."],twist:"Raiders must touch two defenders to score.",drills:["Breath chant: say kabaddi for 10 seconds without a breath.","Mirror footwork: raider and defender in pairs."],secs:45,calls:["Raider, go!","Kabaddi kabaddi!","Back to your side!"],cool:5},
+{id:"lagori",name:"Lagori (pittu)",fam:"indian",sport:1,min:6,team:5,io:[0,1],size:2,gear:1,gt:"A soft ball and 7 flat stones or tiles",e:3,k:1,ages:[6,14],modes:["fun","pickup","match","tourney"],steps:["Stack 7 flat stones in a tower.","One team throws the ball to knock the tower down, then tries to rebuild it.","The other team hits the builders with the soft ball, below the shoulders only."],twist:"Builders can only use one hand.",secs:60,calls:["Knock it down!","Build it!","Below the shoulders!"],cool:4},
+{id:"langdi",name:"Langdi (hopping tag)",fam:"indian",min:6,team:6,io:[1,1],size:2,gear:0,e:3,k:2,ages:[8,14],modes:["fun","pickup","match"],steps:["Chasers hop on one leg. Runners run normally.","Chasers tag runners while hopping.","Swap legs when you get tired, but never put both feet down."],twist:"Chasers must switch legs every 10 hops.",secs:45,calls:["Hop!","Switch legs!","Runners, watch out!"]},
+{id:"chorpolice",name:"Chor police",fam:"indian",min:6,io:[0,1],size:3,gear:0,e:3,k:1,ages:[6,12],modes:["fun","pickup"],steps:["Split into chors and police.","Police chase and catch the chors, who go to jail.","Free chors can free jailed friends with a touch."],twist:"Police must walk, chors must hop.",secs:60,calls:["Police, go!","Jailbreak!","Freeze!"],cool:4},
+{id:"vishamrit",name:"Vish amrit",fam:"indian",min:6,io:[1,1],size:2,gear:0,e:2,k:1,ages:[5,12],modes:["fun"],steps:["One chaser has vish, poison. A touch freezes you.","Frozen players shout Amrit! for a friend to unfreeze them.","Swap the chaser every round."],twist:"Two chasers, and frozen players must hold a pose.",secs:45,calls:["Vish!","Amrit!","New chaser!"]},
+{id:"rumal",name:"Rumal jhapatti",fam:"indian",min:6,team:5,io:[1,1],size:2,gear:1,gt:"A handkerchief",e:2,k:1,ages:[6,13],modes:["fun","pickup","match"],steps:["Two teams face each other. Number each player.","Put a handkerchief in the middle. Captain calls a number.","Those two race to grab it and get back without being tagged."],twist:"Captain calls two numbers at once.",secs:45,calls:["Number 3!","Number 1!","Numbers 2 and 4!"],cool:3},
+{id:"oonch",name:"Oonch neech",fam:"indian",min:5,io:[0,1],size:2,gear:0,e:2,k:1,ages:[5,11],modes:["fun"],steps:["The chaser calls Oonch (high) or Neech (low).","On Oonch you're safe standing on something high, like a step. On Neech you're safe on the ground.","Caught on the wrong level? You chase next."],twist:"The chaser can switch the call at any moment.",secs:45,calls:["Oonch!","Neech!","Oonch!"]},
+{id:"stapu",name:"Stapu (hopscotch)",fam:"indian",min:2,io:[0,1],size:1,gear:1,gt:"Chalk and a flat stone",e:2,k:2,ages:[5,12],modes:["fun","match"],steps:["Draw a grid of 8 boxes with chalk.","Throw the stone into a box, then hop through, skipping that box.","Step on a line and your turn ends."],twist:"Hop the whole grid on your weaker leg.",secs:60,calls:["Next hopper!","Clean feet!","Next hopper!"],quiet:1},
+{id:"lattu",name:"Lattu (spinning top)",fam:"indian",min:1,io:[1,1],size:1,gear:1,gt:"A top and string",e:1,k:2,ages:[7,14],modes:["fun","match"],steps:["Wind the string tight around the top.","Throw it down and let it spin.","Longest spin wins the round."],twist:"Pick the spinning top up onto your palm.",secs:40,calls:["Spin!","Wind it again!","Spin!"],quiet:1},
+{id:"kanche",name:"Kanche (marbles)",fam:"indian",min:2,io:[0,1],size:1,gear:1,gt:"Marbles",e:1,k:2,ages:[7,14],modes:["fun","match"],steps:["Draw a circle and put marbles inside.","Flick your shooter marble to knock others out.","Keep the ones you knock out. Most marbles wins."],twist:"Shoot from a bigger distance.",secs:60,calls:["Shoot!","Next player!"],quiet:1},
+{id:"gilli",name:"Gilli danda",fam:"indian",min:2,io:[0,1],size:3,gear:1,gt:"A gilli and danda",e:2,k:2,ages:[9,14],modes:["fun","pickup","match"],steps:["Only in a big open ground. Everyone stands well back and to the side, never in front.","Flip the gilli up with the danda and strike it far.","Fielders catch it or throw it back to the hitting spot."],twist:"Hit with your weaker hand.",secs:60,calls:["Stand back!","Strike!","Fielders ready!"],safe:"Gilli can hit eyes. Only in a big open ground, everyone well back, never in front of the hitter."},
+// Ball sports
+{id:"football",name:"Football",fam:"ball",sport:1,min:4,team:5,io:[1,1],size:2,gear:1,gt:"A football, cones or bags for goals",e:3,k:2,ages:[5,14],modes:["fun","pickup","match","tourney"],steps:["Make two goals with cones, bags or slippers.","5 a side works for most spaces. No goalkeeper under 8.","Kick-off from the middle. Ball out? Kick it back in."],twist:"Two touches only before you pass.",drills:["Rondo: 4 around 1, keep the ball away for 30 seconds.","Dribble gates: weave through cones, both feet."],secs:60,calls:["Pass it!","Spread out!","Shoot!"],cool:5},
+{id:"cricket",name:"Box cricket",fam:"ball",sport:1,min:4,team:6,io:[0,1],size:2,gear:1,gt:"A bat, a tennis ball, stumps or a wall",e:2,k:2,ages:[6,14],modes:["fun","pickup","match","tourney"],steps:["Use a tennis ball. Mark the boundary small, so no window is in range.","Everyone bats 1 over and bowls 1 over.","Out caught one hand off a bounce, or bowled. Hitting outside the box is out."],twist:"Bat with your weaker side for one over.",drills:["Catch ladder: catches from 5, 10, 15 steps.","Target bowling: hit a slipper on a good length."],secs:90,calls:["Over!","Next batter!","Field spread out!"],cool:5},
+{id:"basketball",name:"Basketball",fam:"ball",sport:1,min:2,team:3,io:[1,1],size:2,proper:1,gear:2,gt:"A ball and a hoop",e:3,k:2,ages:[7,14],modes:["fun","pickup","match","tourney"],steps:["Play 3 against 3 on one hoop.","Make it, take it: scorers keep the ball.","First to 11 points, 1 point a basket."],twist:"Every player must touch the ball before a shot.",drills:["Lay-up lines from both sides.","Around the world: shoot from 5 spots."],secs:60,calls:["Defence!","Pass and move!","Shot!"],cool:5},
+{id:"volleyball",name:"Volleyball",fam:"ball",sport:1,min:4,team:6,io:[1,1],size:2,proper:1,gear:2,gt:"A ball and a net",e:2,k:2,ages:[9,14],modes:["fun","pickup","match","tourney"],steps:["Split into two teams across the net.","Under 12, let the ball bounce once on your side.","Three touches to get it back over."],twist:"Every rally needs all three touches.",drills:["Pair passing: 20 in a row without a drop.","Serve to a target zone."],secs:60,calls:["Serve!","Three touches!","Rotate!"],cool:3},
+{id:"throwball",name:"Throwball",fam:"ball",sport:1,min:6,team:7,io:[1,1],size:2,gear:1,gt:"A ball and a rope or net",e:2,k:1,ages:[8,14],modes:["fun","pickup","match","tourney"],steps:["Tie a rope across as the net.","Catch the ball, then throw it back over from where you caught it.","Drop it on your side and the other team scores."],twist:"Throw with your weaker hand.",drills:["Catch and throw in pairs over the rope.","Target throws to the back corners."],secs:60,calls:["Throw!","Catch it!","Back corner!"],cool:3},
+{id:"dodgeball",name:"Dodgeball",fam:"ball",min:6,team:5,io:[1,1],size:2,gear:1,gt:"Soft foam balls",e:3,k:1,ages:[7,14],modes:["fun","pickup","match","tourney"],steps:["Two teams, each on its own half.","Throw soft balls below the shoulders. Hit means out.","Catch a throw and the thrower is out, and a teammate comes back."],twist:"Throw with your weaker hand.",secs:60,calls:["Throw!","Dodge!","Catch it!"],cool:4},
+// Racket sports
+{id:"badminton",name:"Badminton",fam:"racket",sport:1,min:2,team:2,io:[1,1],size:1,gear:2,gt:"Rackets, shuttles and a net or rope",e:2,k:2,ages:[7,14],modes:["fun","pickup","match","tourney"],steps:["Indoors is best, since wind blows the shuttle.","Doubles keeps more kids playing.","Games to 11 points. Swap partners every game."],twist:"Serve only to the back line.",drills:["Shadow footwork to the 4 corners.","Keep a rally of 20 going with a partner."],secs:90,calls:["Serve!","Back to the middle!","Rotate!"],cool:4},
+{id:"tabletennis",name:"Table tennis",fam:"racket",sport:1,min:2,team:2,io:[1,0],size:1,proper:1,gear:2,gt:"A table, bats and balls",e:1,k:2,ages:[7,14],modes:["fun","pickup","match","tourney"],steps:["Play to 11 points.","For more players, play round the table: hit and run to the other end.","Miss and you're out until the next round."],twist:"Backhand only for one game.",drills:["Forehand rally, 30 in a row.","Serve to a coin on the table."],secs:60,calls:["Serve!","Run around!","Next!"],cool:3,quiet:1},
+{id:"tennis",name:"Tennis",fam:"racket",sport:1,min:2,team:2,io:[0,1],size:2,proper:1,gear:2,gt:"A court, rackets and soft balls",e:2,k:3,ages:[7,14],modes:["fun","pickup","match","tourney"],steps:["Under 10, use soft red or orange balls and a small court.","Rally first, then play points.","Games to 4 points, tie-breaks to 7."],twist:"Serve underarm, then win the point at the net.",drills:["Mini-tennis rally in the service boxes.","Cross-court forehands to a cone."],secs:90,calls:["Serve!","Split step!","Change ends!"],cool:3},
+// Other
+{id:"athletics",name:"Sprints and relays",fam:"other",sport:1,min:4,team:4,io:[0,1],size:3,gear:0,e:3,k:1,ages:[5,14],modes:["fun","pickup","match","tourney"],steps:["Mark a start and finish 30 to 50 steps apart.","Run heats of 4. Winners go to the final.","Finish with team relays, passing a baton or a bottle."],twist:"Standing long jump between races.",drills:["High knees and A-skips, 20 metres.","Reaction starts: go on the clap."],secs:45,calls:["On your marks!","Go!","Pass the baton!"],cool:3},
+{id:"frisbee",name:"Ultimate frisbee",fam:"other",sport:1,min:6,team:5,io:[0,1],size:3,gear:1,gt:"A frisbee",e:3,k:2,ages:[9,14],modes:["fun","pickup","match","tourney"],steps:["Score by catching the disc in the end zone.","No running with the disc. Pass within 10 seconds.","No referees: players call their own fouls, fairly."],twist:"Everyone on the team must touch the disc before scoring.",drills:["Backhand throws in pairs.","Cut and catch: run and catch on the move."],secs:60,calls:["Pass!","Stall count!","Spread out!"],cool:4},
+{id:"skipping",name:"Skipping challenge",fam:"other",min:1,io:[1,1],size:1,gear:1,gt:"Skipping ropes",e:3,k:1,ages:[5,14],modes:["fun","match","tourney"],steps:["Everyone gets a rope and space to swing it.","Count skips in 30 seconds.","Try tricks: both feet, one foot, crossover."],twist:"Double-unders: two turns, one jump.",secs:30,calls:["Skip!","Count out loud!","Trick time!"],cool:2},
+{id:"skating",name:"Skating",fam:"other",sport:1,min:1,io:[0,1],size:2,gear:2,gt:"Skates, helmet and pads",e:2,k:2,ages:[5,14],modes:["fun","match","tourney"],steps:["Helmet and pads on, every time.","Practise stopping before going fast.","Races around cones once everyone can stop."],twist:"Skate a figure of eight around two cones.",drills:["Stops: T-stop on every whistle.","Slalom through cones."],secs:60,calls:["Glide!","Stop!","Around the cone!"],cool:4,safe:"Helmet and pads, and a flat paved area away from cars."},
+{id:"cycling",name:"Cycling games",fam:"other",sport:1,min:1,io:[0,1],size:3,gear:2,gt:"Cycles and helmets",e:2,k:1,ages:[5,14],modes:["fun","match","tourney"],steps:["Helmets on. Only inside the complex or park, away from traffic.","Slow race: the last one to cross without putting a foot down wins.","Then a loop race, one at a time against the clock."],twist:"Ride a narrow chalk line for 10 metres.",secs:60,calls:["Slow race!","Feet up!","Next rider!"],cool:3,safe:"Helmets on, and no roads with traffic."}
+];
+const FAMS=[["any","Surprise me"],["fun","Captain games"],["indian","Indian games"],["ball","Ball sports"],["racket","Racket sports"],["other","Run, jump, ride"]];
+const FAC=[["kid","Kid captain","A kid running it for friends"],["parent","Parent","Watching over, joining in"],["pcoach","Parent coach","A parent running drills"],["coach","Coach","Academy or club coach"],["pe","PE teacher","A class or period in school"],["adult","Other adult","A keen neighbour or helper"]];
+const WH=[["school","School"],["apt","Apartment complex"],["comm","Community space"],["pay","Pay-to-play"],["home","Home"]];
+// spot: id,label,indoor,proper,size
+const SPOT={school:[["ground","Playground",0,0,3],["scourt","Sports court",0,1,2],["hall","Hall or indoor court",1,1,2],["class","Classroom or corridor",1,0,1]],
+ apt:[["lawn","Lawn or open area",0,0,2],["podium","Podium or paved area",0,0,2],["terrace","Terrace",0,0,1],["club","Clubhouse room",1,0,1],["acourt","Court in the complex",0,1,2]],
+ comm:[["park","Park",0,0,3],["pground","Public ground",0,0,3],["pcourt","Public court",0,1,2]],
+ pay:[["turf","Turf or pitch",0,1,3],["icourt","Indoor court",1,1,2],["acad","Academy hall",1,1,2]],
+ home:[["room","Room",1,0,1],["balcony","Balcony or corridor",1,0,1]]};
+const SZ=[[1,"Small"],[2,"Medium"],[3,"Big"]];
+const GEAR=[[0,"Nothing"],[1,"A little","Ball, chalk, rope"],[2,"Full kit","Bats, rackets, nets"]];
+const WHEN=[["before","Before school"],["during","During school"],["after","After school"],["weekend","Weekend"],["holiday","Holidays"]];
+const DUR={before:[[10,"10 min"],[20,"20 min"],[30,"30 min"]],during:[[15,"Recess, 15 min"],[35,"PE period, 35 min"],[45,"Games period, 45 min"]],after:[[20,"20 min"],[30,"30 min"],[45,"45 min"],[60,"1 hour"]],weekend:[[30,"30 min"],[60,"1 hour"],[90,"1.5 hours"],[120,"2 hours"]],holiday:[[60,"1 hour a day"],[120,"2 hours a day"]]};
+const DAYSN=[[1,"Just one day"],[5,"5 days"],[10,"10 days"]];
+const SEASON=[["summer","Summer"],["monsoon","Monsoon"],["winter","Winter"]];
+const GMIX=[["mixed","Mixed"],["girls","All girls"],["boys","All boys"]];
+const MOOD=[[1,"Not keen"],[2,"Okay"],[3,"Pumped"]];
+const SKILL=[[1,"New to it"],[2,"Getting good"],[3,"Strong"]];
+const STAM=[[1,"Tire fast"],[2,"Normal"],[3,"Super fit"]];
+const LEVEL=[[1,"Just for fun"],[2,"School team"],[3,"Academy or serious"]];
+const MODE=[["fun","Fun","Lots of short games"],["pickup","Pickup game","Make teams and play"],["match","Match","Two teams, proper scoring"],["tourney","Tournament","Teams, fixtures, a winner"]];
+const EN=[[1,"Chill and easy","Calm, no sweat"],[2,"Fun and bouncy","Some running, lots of laughs"],[3,"Full power","Fast and sweaty"]];
+const TEAMS=["Tigers","Cheetahs","Eagles","Sharks","Rhinos","Falcons","Panthers","Cobras","Leopards","Hawks"];
+const LV=[0,50,120,220,350,520,750];
+const BD=[["first","First whistle","Run your first game",s=>s.games>=1],["five","Five games","Run 5 games",s=>s.games>=5],["crowd","Big crowd","Lead 10 or more players",s=>s.maxp>=10],["desi","Desi games","Play an Indian game",s=>s.desi>=1],["cup","Cup final","Finish a tournament",s=>s.cups>=1],["power","Full power","Finish a full power session",s=>s.power>=1],["streak","3-day streak","Play 3 days in a row",s=>s.streak>=3],["solver","Problem solver","Sort out something stopping play",s=>s.solved>=1],["org","Organiser","Lock a play call for 6 or more kids",s=>s.maxcall>=6]];
+const def={name:"Ria",xp:30,games:0,maxp:0,places:[],streak:0,last:"",badges:[],power:0,desi:0,cups:0,
+ fac:"kid",where:"apt",spot:"lawn",indoor:0,proper:0,size:2,gear:1,when:"after",mins:30,days:1,season:"",
+ players:8,a0:8,a1:11,gmix:"mixed",girls:4,skill:2,stam:2,mood:2,level:1,fav:"",
+ fam:"any",sport:"",mode:"fun",energy:2,quiet:false,voice:true,view:"home",open:"fac",list:[],li:0,fun:null,plan:null,votes:{},xsport:"",
+ blocks:[],btype:"",bwho:"",bwhere:"",bwhen:[],bcur:0,solved:0,call:null,replies:[],calls:0,maxcall:0,rn:"",ra:"",rg:"girl",rsk:2,rfit:2,rsl:[],ropen:false,ticks:{},kreqs:[],tips:[],asked:[],az:[],ah:[],ar:[]};
+let S;
+try{S=Object.assign({},def,JSON.parse(localStorage.getItem("captain")||"{}"))}catch(e){S=Object.assign({},def)}
+["list","blocks","bwhen","replies","rsl","badges","places"].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
+if(typeof S.gear!=="number")S.gear=1;if(!SPOT[S.where])S.where="apt";if(!SPOT[S.where].some(x=>x[0]===S.spot))S.spot=SPOT[S.where][0][0];
+if(!DUR[S.when])S.when="after";if(!S.ticks||typeof S.ticks!=="object")S.ticks={};["kreqs","tips","asked","az","ah","ar"].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(typeof S.votes!=="object"||!S.votes)S.votes={};
+if(!S.call||typeof S.call!=="object"||!Array.isArray(S.call.slots))S.call={act:"captain",where:"",day:"sat",slots:["4","5","6"],a0:7,a1:12,gen:"all",lvl:2,en:2};
+const save=()=>{try{localStorage.setItem("captain",JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i);
+const byId=id=>G.find(g=>g.id===id)||G[0];
+const lab=(arr,v)=>(arr.find(a=>String(a[0])===String(v))||arr[0])[1];
+const lvl=x=>{let l=1;LV.forEach((v,i)=>{if(x>=v)l=i+1});return Math.min(l,LV.length)};
+const dstr=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const adult=()=>S.fac!=="kid";
+const spotRow=()=>SPOT[S.where].find(x=>x[0]===S.spot)||SPOT[S.where][0];
+function head(){
+ const l=lvl(S.xp),a=LV[l-1],b=LV[l]||a+300;
+ $("cname").textContent=S.fac==="kid"?"Captain "+S.name:lab(FAC,S.fac)+" mode";
+ $("clevel").textContent="Level "+l+" · "+S.xp+" points";
+ $("xpbar").style.width=Math.min(100,((S.xp-a)/(b-a))*100)+"%";
+}
+const ico=k=>({first:'<circle cx="28" cy="28" r="24" fill="#ffd23f"/><path d="M18 30h20l-4-10h-12z" fill="#ff3d7f"/>',five:'<circle cx="28" cy="28" r="24" fill="#2fbf71"/><text x="28" y="37" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Baloo 2">5</text>',crowd:'<circle cx="28" cy="28" r="24" fill="#ff3d7f"/><circle cx="20" cy="26" r="5" fill="#fff"/><circle cx="36" cy="26" r="5" fill="#fff"/><circle cx="28" cy="22" r="6" fill="#ffd23f"/><rect x="14" y="33" width="28" height="8" rx="4" fill="#fff"/>',desi:'<circle cx="28" cy="28" r="24" fill="#ff8a1f"/><g fill="#fff"><rect x="18" y="34" width="20" height="4" rx="1"/><rect x="20" y="29" width="16" height="4" rx="1"/><rect x="22" y="24" width="12" height="4" rx="1"/><rect x="24" y="19" width="8" height="4" rx="1"/></g><circle cx="40" cy="16" r="4" fill="#ffd23f"/>',cup:'<circle cx="28" cy="28" r="24" fill="#10231a"/><path d="M19 14h18v8a9 9 0 01-18 0z" fill="#ffd23f"/><rect x="25" y="30" width="6" height="6" fill="#ffd23f"/><rect x="20" y="36" width="16" height="4" rx="2" fill="#ffd23f"/>',power:'<circle cx="28" cy="28" r="24" fill="#ff3d7f"/><path d="M31 10L17 31h10l-3 15 15-22H29z" fill="#ffd23f"/>',streak:'<circle cx="28" cy="28" r="24" fill="#ff8a1f"/><path d="M28 12c6 8 10 12 10 18a10 10 0 01-20 0c0-4 3-7 5-9 0 4 2 6 4 6-1-6 1-10 1-15z" fill="#ffd23f"/>',solver:'<circle cx="28" cy="28" r="24" fill="#5bc0ff"/><path d="M18 22a8 8 0 0116 0c0 5-5 6-5 10h-6c0-4-5-5-5-10z" fill="#ffd23f"/><rect x="23" y="35" width="10" height="5" rx="2" fill="#fff"/>',org:'<circle cx="28" cy="28" r="24" fill="#2fbf71"/><rect x="14" y="16" width="28" height="26" rx="4" fill="#fff"/><rect x="14" y="16" width="28" height="7" rx="3" fill="#ff3d7f"/><path d="M20 32l5 5 11-11" stroke="#2fbf71" stroke-width="4" fill="none" stroke-linecap="round"/>'}[k]);
+const DI={
+ fac:'<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#5bc0ff"/><circle cx="17" cy="13" r="6" fill="#fff"/><path d="M6 30a11 9 0 0122 0z" fill="#fff"/><path d="M11 7l3-4 3 3 3-3 3 4z" fill="#ffd23f"/></svg>',
+ space:'<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="18" width="30" height="14" rx="3" fill="#2fbf71"/><circle cx="25" cy="9" r="6" fill="#ffd23f"/><path d="M6 18l6-8 6 8z" fill="#ff3d7f"/></svg>',
+ time:'<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="18" r="14" fill="#ffd23f"/><path d="M17 9v10l6 4" stroke="#10231a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="13" y="1" width="8" height="4" rx="2" fill="#ff3d7f"/></svg>',
+ crew:'<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="9" cy="12" r="5" fill="#5bc0ff"/><circle cx="25" cy="12" r="5" fill="#ff3d7f"/><circle cx="17" cy="9" r="6" fill="#ffd23f"/><rect x="3" y="19" width="28" height="12" rx="6" fill="#2fbf71"/></svg>',
+ content:'<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#ff3d7f"/><circle cx="17" cy="17" r="8" fill="#fff"/><path d="M17 9l3 5-3 3-3-3z" fill="#10231a"/><path d="M9 17l5-2 3 3-3 3z" fill="#10231a"/><path d="M25 17l-5 2-3-3 3-3z" fill="#10231a"/></svg>'
+};
+const meter=n=>`<span class="meter">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`;
+const opts=(arr,cur,key)=>`<div class="opt">${arr.map(([v,t,s])=>`<button data-k="${key}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${t}${s?`<span>${s}</span>`:""}</button>`).join("")}</div>`;
+const tri=(arr,cur,key)=>`<div class="tri">${arr.map(([v,t])=>`<button data-k="${key}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${t}</button>`).join("")}</div>`;
+const stepper=(id,val,label)=>`<div class="step"><button id="${id}m" aria-label="Less ${label}">−</button><output>${val}</output><button id="${id}p" aria-label="More ${label}">+</button></div>`;
+
+// ================= Home =================
+function home(){
+ const got=BD.filter(b=>S.badges.includes(b[0])).length;
+ $("scr").innerHTML=`<h2 style="font-size:30px">${S.fac==="kid"?"Ready to run a game?":"Ready to get them playing?"}</h2>
+ <button class="big" id="go">Plan play</button>
+ <div class="row"><button class="ghost" id="gocall">Send a play call</button><button class="ghost" id="gofk">Find kids to play with</button></div>
+ <div class="row"><button class="ghost" id="gowh">Where we play</button><button class="ghost" id="gobk">What's stopping play?</button></div>
+ <div class="row"><button class="ghost" id="gotip">Local tips</button><button class="ghost" id="gogirl">Girls play</button></div>
+ <button class="ghost" id="gosp">Explore sports and pathways</button>
+ <div><div class="lbl">Leading as</div><div class="chips">${FAC.map(([v,t])=>`<button class="chip" data-fac="${v}" aria-pressed="${S.fac===v}">${t}</button>`).join("")}</div></div>
+ <div><div class="lbl">Badges · ${got} of ${BD.length}</div><div class="badges">${BD.map(b=>`<figure class="${S.badges.includes(b[0])?"":"off"}" title="${b[2]}"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">${ico(b[0])}</svg>${b[1]}</figure>`).join("")}</div></div>
+ <p class="note">${S.games} games run so far.</p>`;
+ $("go").onclick=()=>go("mix");$("gocall").onclick=()=>go("pcall");$("gobk").onclick=()=>go("blockers");$("gosp").onclick=()=>go("sports");$("gofk").onclick=()=>go("findkids");$("gowh").onclick=()=>go("where");$("gotip").onclick=()=>go("tips");$("gogirl").onclick=()=>go("girls");
+ document.querySelectorAll("[data-fac]").forEach(b=>b.onclick=()=>{S.fac=b.dataset.fac;save();head();home()});
+}
+
+// ================= The five dials =================
+function panel(){
+ const k=S.open,kid=!adult();
+ if(k==="fac")return `<div class="lbl">Who's leading play?</div>${opts(FAC,S.fac,"fac")}`;
+ if(k==="space"){
+  return `<div class="lbl">Where?</div>${tri(WH,S.where,"where")}
+  <div class="lbl">Which spot?</div>${opts(SPOT[S.where].map(s=>[s[0],s[1]]),S.spot,"spot")}
+  ${S.where==="pay"?`<p class="twist">Book the slot first, and check what kit the venue gives you.</p>`:""}
+  <div class="lbl">Indoor or outdoor</div>${tri([[1,"Indoor"],[0,"Outdoor"]],S.indoor,"indoor")}
+  <div class="lbl">What kind of space?</div>${tri([[1,"Proper sports space"],[0,"Just open space"]],S.proper,"proper")}
+  <div class="lbl">How big?</div>${tri(SZ,S.size,"size")}
+  <div class="lbl">What gear have you got?</div>${tri(GEAR.map(g=>[g[0],g[1]]),S.gear,"gear")}`;
+ }
+ if(k==="time"){
+  return `<div class="lbl">When?</div>${tri(WHEN,S.when,"when")}
+  <div class="lbl">How long?</div>${opts(DUR[S.when],S.mins,"mins")}
+  ${S.when==="holiday"?`<div class="lbl">For how many days?</div>${tri(DAYSN,S.days,"days")}`:""}
+  <div class="lbl">Season (optional)</div>${tri(SEASON,S.season,"season")}`;
+ }
+ if(k==="crew"){
+  return `<div class="lbl">How many kids, leader included</div>${stepper("pl",S.players,"players")}
+  <div class="lbl">Ages ${S.a0} to ${S.a1}</div><div class="row">${stepper("a0",S.a0,"youngest age")}${stepper("a1",S.a1,"oldest age")}</div>
+  <div class="lbl">Girls and boys</div>${tri(GMIX,S.gmix,"gmix")}
+  ${S.gmix==="mixed"?`<div class="lbl">About how many girls?</div>${stepper("gl",S.girls,"girls")}`:""}
+  <div class="lbl">How keen?</div>${tri(MOOD,S.mood,"mood")}
+  <div class="lbl">Skill</div>${tri(SKILL,S.skill,"skill")}
+  <div class="lbl">Fitness</div>${tri(STAM,S.stam,"stam")}
+  ${kid?"":`<div class="lbl">Level</div>${tri(LEVEL,S.level,"level")}
+  <div class="lbl">Favourite sport (optional)</div><div class="chips">${G.filter(g=>g.sport).map(g=>`<button class="chip" data-k="fav" data-v="${g.id}" aria-pressed="${S.fav===g.id}">${g.name}</button>`).join("")}</div>`}`;
+ }
+ const fam=S.fam,list=G.filter(g=>fam==="any"||g.fam===fam);
+ return `<div class="lbl">What kind of play?</div>${opts(MODE,S.mode,"mode")}
+ <div class="lbl">Which games or sport?</div><div class="chips">${FAMS.map(([v,t])=>`<button class="chip" data-k="fam" data-v="${v}" aria-pressed="${S.fam===v}">${t}</button>`).join("")}</div>
+ ${fam!=="any"?`<div class="lbl">Pick one, or let Captain choose</div><div class="chips"><button class="chip" data-k="sport" data-v="" aria-pressed="${!S.sport}">Captain chooses</button>${list.map(g=>`<button class="chip" data-k="sport" data-v="${g.id}" aria-pressed="${S.sport===g.id}">${g.name}</button>`).join("")}</div>`:""}
+ <div class="lbl">Energy</div>${tri(EN.map(e=>[e[0],e[1]]),S.energy,"energy")}
+ <div class="chips"><button class="chip" id="quiet" aria-pressed="${S.quiet}">Quiet games only</button></div>`;
+}
+const NUM=["energy","indoor","proper","size","gear","mins","days","mood","skill","stam","level"];
+function setK(k,v){
+ if(NUM.includes(k))v=+v;
+ S[k]=v;
+ if(k==="where"){S.spot=SPOT[v][0][0];applySpot()}
+ if(k==="spot")applySpot();
+ if(k==="when"){S.mins=DUR[v][Math.min(1,DUR[v].length-1)][0];if(v!=="holiday")S.days=1}
+ if(k==="fam")S.sport="";
+ if(k==="season"&&S.season===v&&S._ls===v){S.season="";S._ls=""}else if(k==="season")S._ls=v;
+ if(k==="fav"&&S._lf===v){S.fav="";S._lf=""}else if(k==="fav")S._lf=v;
+}
+function applySpot(){const r=spotRow();S.indoor=r[2];S.proper=r[3];S.size=r[4]}
+function mix(){
+ const sp=spotRow();
+ const d=[["fac","Leader",lab(FAC,S.fac),S.fac==="kid"?"Simple mode":"Full detail"],
+  ["space","Space",sp[1],(S.indoor?"Indoor":"Outdoor")+", "+lab(SZ,S.size).toLowerCase()],
+  ["time","Time",lab(WHEN,S.when),S.mins+" min"+(S.days>1?" × "+S.days+" days":"")],
+  ["crew","Crew",S.players+" kids, "+S.a0+" to "+S.a1,lab(GMIX,S.gmix)+", "+lab(MOOD,S.mood).toLowerCase()],
+  ["content","Content",lab(MODE,S.mode),(S.sport?byId(S.sport).name:lab(FAMS,S.fam))]];
+ $("scr").innerHTML=`<h2 style="font-size:30px">Plan play</h2>
+ <div class="mix">${d.map(([k,t,v,s],i)=>`<button class="dial${i===0?" wide":""}" data-d="${k}" aria-expanded="${S.open===k}">${DI[k]}<small>${t}</small><b>${v}</b><small>${s}</small></button>`).join("")}</div>
+ <div class="panel">${panel()}</div>
+ <label class="toggle"><input type="checkbox" id="voice" ${S.voice?"checked":""}> Call the games out loud</label>
+ <button class="big" id="spin">Make the plan</button>
+ <button class="ghost" id="back">Back</button>`;
+ document.querySelectorAll(".dial").forEach(b=>b.onclick=()=>{S.open=b.dataset.d;save();mix()});
+ document.querySelectorAll(".panel [data-k]").forEach(b=>b.onclick=()=>{setK(b.dataset.k,b.dataset.v);save();mix()});
+ const st=(id,k,lo,hi,after)=>{if(!$(id+"m"))return;$(id+"m").onclick=()=>{S[k]=Math.max(lo(),S[k]-1);after&&after();save();mix()};$(id+"p").onclick=()=>{S[k]=Math.min(hi(),S[k]+1);after&&after();save();mix()}};
+ st("pl","players",()=>1,()=>60,()=>{S.girls=Math.min(S.girls,S.players)});
+ st("a0","a0",()=>4,()=>S.a1);st("a1","a1",()=>S.a0,()=>17);
+ st("gl","girls",()=>0,()=>S.players);
+ if($("quiet"))$("quiet").onclick=()=>{S.quiet=!S.quiet;save();mix()};
+ $("voice").onchange=e=>{S.voice=e.target.checked;save()};
+ $("spin").onclick=spin;$("back").onclick=()=>go("home");
+}
+
+// ================= Matching and plans =================
+function fits(g,strict){
+ const age=g.ages[0]<=S.a1&&g.ages[1]>=S.a0;
+ const io=S.indoor?g.io[0]:g.io[1];
+ const room=g.size<=S.size, kit=g.gear<=S.gear, court=!g.proper||S.proper||g.gear===2&&S.gear===2&&!strict;
+ const many=S.players>=g.min;
+ const mode=g.modes.includes(S.mode)||S.mode==="fun";
+ const fam=S.fam==="any"||g.fam===S.fam;
+ return age&&io&&room&&kit&&court&&many&&mode&&fam&&(!S.quiet||g.quiet);
+}
+function why(g){const r=[];const age=g.ages[0]<=S.a1&&g.ages[1]>=S.a0;
+ if(S.players<g.min)r.push("needs "+g.min+" players");if(g.size>S.size)r.push("needs more room");if(g.gear>S.gear)r.push("needs "+(g.gt||"gear").toLowerCase());
+ if(g.proper&&!S.proper)r.push("needs a proper court");if(!(S.indoor?g.io[0]:g.io[1]))r.push(S.indoor?"is an outdoor game":"is an indoor game");if(!age)r.push("doesn't suit these ages");
+ if(!(g.modes.includes(S.mode)||S.mode==="fun"))r.push("doesn't work as a "+lab(MODE,S.mode).toLowerCase());return r}
+let RELAX="";
+function pool(){let p=G.filter(g=>fits(g,true));if(!p.length)p=G.filter(g=>fits(g,false));
+ if(!p.length&&S.fam!=="any"){const f=S.fam;S.fam="any";p=G.filter(g=>fits(g,false));S.fam=f;if(p.length)RELAX=`No ${lab(FAMS,f).toLowerCase()} fit this space, crew and gear, so Captain picked from all games.`}
+ return p}
+function shape(){
+ // per-game seconds and rest from the crew
+ const rest=S.stam===1?15:S.stam===3?5:10;
+ return {rest};
+}
+function buildFun(minsAvail,prefer,only){
+ const md=S.mode;S.mode="fun";let pl=pool().filter(g=>g.modes.includes("fun"));S.mode=md;if(!pl.length)return [];
+ if(only==="warm"){const mv=pl.filter(g=>!["lattu","kanche","gilli"].includes(g.id));if(mv.length)pl=mv}
+ const used=new Set(),rest=shape().rest;
+ const take=(want,first,role)=>{let c=pl.filter(g=>!used.has(g.id)&&want.includes(g.e)&&(role!=="warm"||!["lattu","kanche","gilli"].includes(g.id)));if(first&&S.mood===1){const e=c.filter(g=>g.k===1);if(e.length)c=e}
+  if(S.skill===1){const e=c.filter(g=>g.k===1);if(e.length)c=e}if(!c.length)c=pl.filter(g=>!used.has(g.id));if(!c.length)c=pl;const g=rnd(c);used.add(g.id);return g};
+ let roles;
+ if(only)roles=[only];else if(minsAvail<=10)roles=["main"];else if(minsAvail<=20)roles=S.energy===3?["warm","main","main"]:["main","main","main"];
+ else if(minsAvail<=35)roles=["warm","main","main","main","cool"];else roles=["warm","main","main","main","main","main","cool"];
+ const each=minsAvail*60/roles.length;
+ return roles.map((r,i)=>{
+  const g=(i===0&&prefer)?prefer:take(r==="warm"?[1,2]:r==="cool"?[1]:[S.energy],i===0,r);used.add(g.id);
+  const rounds=Math.max(2,Math.min(4,Math.round(each/(g.secs+rest))));
+  let secs=Math.round(each/rounds-rest);secs=Math.max(Math.round(g.secs*.75),Math.min(S.stam===3?90:75,secs));
+  if(S.stam===1&&g.e===3)secs=Math.min(secs,30);if(S.mood===1&&i===0)secs=Math.min(secs,Math.round(g.secs*.75));
+  return {id:g.id,role:r,secs:Math.round(secs/5)*5,rounds,rest,label:""};
+ });
+}
+function pickMain(){
+ if(S.sport){const g=byId(S.sport);return {g,ok:fits(g,false),why:why(g)}}
+ let c=pool().filter(g=>g.modes.includes(S.mode)&&g.e>=Math.min(S.energy,2));
+ if(S.mode!=="fun"&&S.fav){const f=c.find(g=>g.id===S.fav);if(f)return {g:f,ok:true,why:[]}}
+ if(S.mode!=="fun"){const t=c.filter(g=>g.team);if(t.length)c=t}
+ if(!c.length)c=pool().filter(g=>g.modes.includes(S.mode));
+ if(!c.length)return {g:null,ok:false,why:["No game fits all your dials. Try more room, more gear or a different mode."]};
+ const sameE=c.filter(g=>g.e===S.energy);return {g:rnd(sameE.length?sameE:c),ok:true,why:[]};
+}
+function teamsOf(g){const side=g.team||Math.max(2,Math.floor(S.players/2));return Math.max(2,Math.floor(S.players/side))}
+function build(){
+ RELAX="";const P=build1();if(RELAX)P.warn.unshift(RELAX);return P}
+function build1(){
+ const P={mode:S.mode,items:[],notes:[],teams:null,format:"",warn:[]};
+ const total=S.mins;
+ if(S.mode==="fun"){
+  let prefer=null;if(S.sport){const g=byId(S.sport);if(fits(g,false)&&g.modes.includes("fun"))prefer=g;else P.warn.push(g.name+" "+why(g).join(", ")+", so Captain picked other games.")}
+  P.items=buildFun(total,prefer);if(!P.items.length)P.warn.push("No game fits all your dials. Try a bigger space, more gear or more players.");
+  return P;
+ }
+ const m=pickMain();if(!m.g){const md=S.mode;S.mode="fun";P.items=buildFun(total,null);S.mode=md;P.mode="fun";P.warn.push(`Nothing fits a ${lab(MODE,md).toLowerCase()} with these dials, so here's a fun session instead. More players, more room or more gear opens up team games.`);if(!P.items.length)P.warn=["Nothing fits these dials yet. Try a bigger space, more gear or more players."];return P}
+ const g=m.g;if(!m.ok)P.warn.push(g.name+" "+m.why.join(", ")+". You can still try it, or change the dials.");
+ P.main=g.id;
+ const side=g.team||2;const nTeams=Math.max(2,Math.floor(S.players/side));
+ const warm=total>=20?(total>=60?10:5):0, cool=total>=45?5:0;let play=total-warm-cool;
+ if(warm){const w=buildFun(warm,null,"warm").slice(0,1);if(w[0]){w[0].role="warm";P.items.push(w[0])}}
+ if(S.mode==="pickup"&&!g.team){
+  P.format="Everyone plays together. Swap the chaser or leader every game.";const games=Math.max(1,Math.round(play/8));
+  for(let i=0;i<games;i++)P.items.push({id:g.id,role:"main",secs:Math.max(60,Math.round(play/games*60/2/60)*60),rounds:2,rest:20,label:games>1?"Game "+(i+1):""});
+ }else if(S.mode==="pickup"){
+  const extra=S.players-2*side;
+  P.teams=2;P.format=extra>2?`Two teams of ${side}, and the rest wait as the next team. Winner stays on, first to 3 or ${Math.min(10,Math.max(5,Math.round(play/4)))} minutes.`:`Two teams${extra>0?", with "+extra+" swapping in every few minutes":""}.`;
+  const games=extra>2?Math.max(2,Math.round(play/Math.min(10,Math.max(5,Math.round(play/4))))):1;
+  const gm=play/games;
+  for(let i=0;i<games;i++)P.items.push({id:g.id,role:"main",secs:Math.max(60,Math.round(gm/2)*60),rounds:2,rest:30,label:games>1?"Game "+(i+1)+(extra>2?", winner stays on":""):"Pickup game"});
+ }else if(S.mode==="match"){
+  P.teams=2;const hmax=S.a0<9?10:S.a0<12?15:20;const nM=Math.max(1,Math.ceil(play/(2*hmax+2)));const half=Math.max(3,Math.min(hmax,Math.round(play/nM/2-1)));
+  if(g.fam==="racket")P.format=`Doubles, 2 against 2.${S.players>4?" With "+S.players+" players, rotate pairs after every game and keep a points table.":""} ${nM>1?nM+" games":"One game"} of two ${half}-minute halves.`;
+  else if(S.players>=4*side)P.format=`Split into ${Math.floor(S.players/side)} teams of ${side} and play on two pitches at the same time, so nobody waits.`+(Math.floor(S.players/side)>4?"":"")+` ${nM>1?nM+" rounds":"One round"}, two halves of ${half} minutes.`;
+  else P.format=`Two teams of ${Math.min(side,Math.floor(S.players/2))}${S.players>2*side?", with subs rotating every 5 minutes":""}. ${nM>1?nM+" matches":"One match"}, two halves of ${half} minutes${nM>1?", so nobody runs too long":""}.`;
+  for(let i=0;i<nM;i++)P.items.push({id:g.id,role:"main",secs:half*60,rounds:2,rest:60,label:(nM>1?"Match "+(i+1)+": ":"")+TEAMS[0]+" vs "+TEAMS[1]});
+ }else{
+  const days=S.when==="holiday"?S.days:1;
+  if(!g.team){const heats=Math.max(1,Math.ceil(S.players/6));const each=Math.max(1,Math.floor((play-2)/(heats+1)));
+   P.format=`Individual challenge: ${heats} heat${heats>1?"s":""} of up to 6, then the best ${Math.min(6,heats*2)} go to the final.`;
+   for(let i=0;i<heats;i++)P.items.push({id:g.id,role:"main",secs:Math.max(30,Math.min(g.secs*2,each*60/2)),rounds:2,rest:30,label:"Heat "+(i+1)});
+   P.items.push({id:g.id,role:"main",secs:Math.max(30,Math.min(g.secs*2,each*60/2)),rounds:2,rest:30,label:"Final"});}
+  else if(nTeams<3){P.warn.push(`Only enough players for ${nTeams} teams of ${side}. A tournament needs at least 3, so this is a best of 3 match.`);
+   const half=Math.max(3,Math.round(play/6));for(let i=0;i<3;i++)P.items.push({id:g.id,role:"main",secs:half*60,rounds:2,rest:60,label:"Game "+(i+1)+": "+TEAMS[0]+" vs "+TEAMS[1]});P.teams=2;P.format="Best of 3 games.";}
+  else{
+   const T=TEAMS.slice(0,Math.min(nTeams,8));P.teams=T.length;
+   let fx=[];
+   if(T.length<=4||days>1){for(let a=0;a<T.length;a++)for(let b=a+1;b<T.length;b++)fx.push(T[a]+" vs "+T[b]);P.format=`League: everyone plays everyone. ${fx.length} matches${days>1?" over "+days+" days":""}, then the top two play the final.`;fx.push("Final: 1st vs 2nd")}
+   else{const r1=[];for(let i=0;i<T.length;i+=2)r1.push(T[i+1]?T[i]+" vs "+T[i+1]:T[i]+" gets a bye");const n=r1.filter(x=>!x.includes("bye")).length;fx=r1.slice();if(T.length>4)fx.push("Semi-final 1","Semi-final 2");fx.push("Final");P.format=`Knockout: ${T.length} teams. Lose and you're out.`}
+   const perDay=Math.ceil(fx.length/days),slot=Math.max(4,Math.floor((play-2)/perDay));
+   if((play-2)/perDay<4)P.warn.push(`${fx.length} matches is a lot for ${total} minutes. Matches are 4 minutes each, or pick fewer teams.`);
+   P.items.push(...fx.filter(x=>!x.includes("bye")).map((x,i)=>({id:g.id,role:"main",secs:Math.max(120,Math.round(slot*60/2/30)*30),rounds:2,rest:30,label:(days>1?"Day "+(Math.floor(i/perDay)+1)+": ":"")+x})));
+   P.teamsList=T;
+  }
+ }
+ if(cool){const c=buildFun(cool,null,"cool").filter(x=>byId(x.id).e===1).slice(0,1);if(c[0]){c[0].role="cool";c[0].rounds=Math.min(c[0].rounds,2);P.items.push(c[0])}}
+ return P;
+}
+function teamTips(){
+ const t=[];const girls=S.gmix==="girls"?S.players:S.gmix==="boys"?0:S.girls,boys=S.players-girls;
+ if(S.mode!=="fun"){
+  t.push(S.fac==="kid"?"Two captains pick players in turns. Split the strongest players first.":"Balance teams before you start: split strong players first, then mix in new ones.");
+  if(S.gmix==="mixed"&&girls>0&&boys>0)t.push(`Spread the ${girls} girls and ${boys} boys evenly across teams${Math.min(girls,boys)===1?", and invite one more friend so no one is the only one":""}.`);
+  if(S.a1-S.a0>=4)t.push(`Ages run ${S.a0} to ${S.a1}. Mix ages in each team and add a rule: younger players' goals count double.`);
+ }
+ if(S.skill===1)t.push("New players: keep rules simple and let everyone touch the ball or tag someone early.");
+ if(S.skill===3&&S.mode!=="tourney")t.push("Strong crew: add the pro twist to make it harder.");
+ if(S.stam===1)t.push("Crew tires fast: short rounds, longer rests, water every 10 minutes.");
+ if(S.mood===1)t.push("Crew not keen: start with the most fun game and keep the first one short.");
+ return t;
+}
+function ctxNotes(){
+ const n=[],sp=spotRow();
+ if(S.when==="before")n.push("Before school: keep it light and short. No hard running on an empty stomach.");
+ if(S.when==="during"&&S.mins<=15)n.push("Recess: one quick game, so kids are back on time.");
+ if(S.when==="during"&&S.mins>15)n.push("PE period: the plan leaves 5 minutes for lining up and getting back to class.");
+ if(S.when==="holiday")n.push(S.days>1?`Holiday plan for ${S.days} days. Run the same plan each day and keep a points table across days.`:"Holiday session: add a long water break halfway.");
+ if(S.season==="summer")n.push("Summer: play before 10 am or after 5 pm, in shade if you can, with water every 15 minutes.");
+ if(S.season==="monsoon")n.push("Monsoon: wet floors are slippery. Play indoors or under cover after rain.");
+ if(S.season==="winter")n.push("Winter: warm up longer. If the air is smoky or polluted, play indoors.");
+ if(S.spot==="terrace")n.push("Terrace: only with high walls or nets, and no ball games near the edge.");
+ if(S.where==="pay")n.push("Pay-to-play: book the slot first, check what kit the venue gives, and arrive 10 minutes early.");
+ if(S.where==="apt")n.push("Apartment complex: check the association's play hours, and keep ball games away from cars and walkers.");
+ if(S.where==="comm")n.push("Community space: check the ground for glass or stones before you start.");
+ return n;
+}
+const FACNOTE={
+ kid:"You're Captain. The app calls the games out. Make sure a grown-up knows where you are.",
+ parent:"Join in for the first game, then step back. Praise effort, not wins, and keep water handy.",
+ pcoach:"Run each drill for 5 minutes before the game. Keep lines short, so no one waits more than 30 seconds.",
+ coach:"Use the drills as the warm-up, then coach one skill per session. Note one thing each kid did well.",
+ pe:"For a big class, run games in groups of 5 or 6 so nobody waits. Agree a stop signal first: whistle means freeze. Give kids sitting out a job, like scorer or referee.",
+ adult:"Play only in an open, visible place, with parents' OK. Make sure another adult or parent is around."
+};
+const RL={warm:"Warm-up",main:"Main",cool:"Cool-down"};
+let spinT=null;
+function spin(){
+ clearInterval(spinT);
+ S.plan=build();S.list=S.plan.items;S.li=0;save();
+ const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduce||!S.list.length){go("list");return}
+ $("scr").innerHTML=`<h2 style="font-size:30px">Making your plan...</h2><div class="reel" id="reel" aria-live="off"></div>`;
+ let n=0;const names=G.map(g=>g.name);unlock();
+ spinT=setInterval(()=>{$("reel")&&($("reel").textContent=names[(n*7)%names.length]);if(n%3===0)click();if(++n>14){clearInterval(spinT);whistle();go("list")}},80);
+}
+function list(){
+ const P=S.plan||{items:S.list,warn:[],notes:[]};
+ if(!P.items||!P.items.length){$("scr").innerHTML=`<h2 style="font-size:30px">Nothing fits yet</h2>${(P.warn||[]).map(w=>`<p class="twist">${w}</p>`).join("")}<button class="big" id="tweak">Change the dials</button>`;$("tweak").onclick=()=>go("mix");return}
+ const tot=P.items.reduce((a,x)=>a+x.rounds*(x.secs+x.rest),0);
+ const main=P.main?byId(P.main):null;
+ const tips=teamTips(),ctx=adult()?ctxNotes():ctxNotes().slice(0,2);
+ const showDrills=main&&main.drills&&["pcoach","coach","pe"].includes(S.fac);
+ const path=adult()&&S.level>=2&&(S.fav||(main&&main.sport))?byId(S.fav||main.id):null;
+ $("scr").innerHTML=`<h2 style="font-size:30px">${lab(MODE,P.mode||"fun")} plan</h2>
+ <p class="note" style="margin:0">${spotRow()[1]} · ${S.players} kids, ${S.a0} to ${S.a1} · ${lab(WHEN,S.when)} · about ${Math.round(tot/60)} minutes${S.days>1?" a day":""}</p>
+ ${(P.warn||[]).map(w=>`<p class="tip">${w}</p>`).join("")}
+ ${P.format?`<div class="card"><h2 style="font-size:24px">${main?main.name:""}</h2><p style="margin:6px 0 0">${P.format}</p>${P.teamsList?`<div class="meta">${P.teamsList.map(t=>`<span>${t}</span>`).join("")}</div>`:""}</div>`:""}
+ <div class="pl">${P.items.map((x,i)=>{const g=byId(x.id);return `<div class="${i===S.li?"now":""}"><em class="e${g.e}">${RL[x.role]}</em><b>${x.label||g.name}</b><span>${x.rounds} × ${fmt(x.secs)}</span></div>`}).join("")}</div>
+ ${tips.length?`<div class="card"><h2 style="font-size:22px">Your crew</h2><ul class="ul">${tips.map(t=>`<li>${t}</li>`).join("")}</ul></div>`:""}
+ ${showDrills?`<div class="card"><h2 style="font-size:22px">Drills for ${main.name}</h2><ul class="ul">${main.drills.map(t=>`<li>${t}</li>`).join("")}</ul></div>`:""}
+ ${ctx.length?`<div class="card"><h2 style="font-size:22px">Space and time</h2><ul class="ul">${ctx.map(t=>`<li>${t}</li>`).join("")}</ul></div>`:""}
+ <p class="twist">${FACNOTE[S.fac]}</p>
+ ${main&&main.safe?`<p class="tip">${main.safe}</p>`:""}
+ ${path?`<button class="ghost" id="path">Path to take ${path.name} seriously</button>`:""}
+ <button class="big" id="go">Start</button>
+ <div class="row"><button class="ghost" id="again">New plan</button><button class="ghost" id="tweak">Change dials</button></div>`;
+ $("go").onclick=()=>{S.li=0;save();go("game")};
+ $("again").onclick=spin;$("tweak").onclick=()=>go("mix");
+ if($("path"))$("path").onclick=()=>{S.xsport=path.id;go("sport")};
+}
+const fmt=s=>s>=120?Math.round(s/60)+" min":s+"s";
+const cur=()=>S.list[S.li]||{id:G[0].id,role:"main",secs:G[0].secs,rounds:2,rest:10,label:""};
+function game(){
+ const x=cur(),g=byId(x.id),pro=S.skill===3;
+ const coachy=["pcoach","coach","pe"].includes(S.fac);
+ $("scr").innerHTML=`<div class="lbl">${RL[x.role]} · ${S.li+1} of ${S.list.length||1}</div>
+ <div class="card"><h2>${x.label||g.name}</h2>${x.label?`<p class="note" style="margin:2px 0 0">${g.name}</p>`:""}
+ <div class="meta"><span>${x.rounds} ${x.rounds===2&&x.secs>=120?"halves":"rounds"}</span><span>${fmt(x.secs)} each</span><span>${g.gt||"No gear"}</span><span>${lab(EN,g.e)}</span></div>
+ <ol>${g.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+ ${pro&&g.twist?`<p class="twist">Pro twist: ${g.twist}</p>`:""}
+ ${coachy&&g.drills?`<p class="note" style="margin:8px 0 0">Drills: ${g.drills.join(" ")}</p>`:""}
+ ${g.safe?`<p class="tip" style="margin-top:8px">${g.safe}</p>`:""}</div>
+ <button class="big" id="start">Explain and start</button>
+ <div class="row"><button class="ghost" id="swap">Swap this</button><button class="ghost" id="back">Plan</button></div>`;
+ $("start").onclick=()=>{unlock();say("Listen up. "+(x.label?x.label+". ":"")+g.name+". "+g.steps.join(" ")+(pro&&g.twist?" Pro twist. "+g.twist:""));go("play")};
+ $("swap").onclick=()=>{const c=pool().filter(z=>z.id!==g.id&&!S.list.some(y=>y.id===z.id)&&Math.abs(z.e-g.e)<=1&&(x.role!=="main"||S.mode==="fun"||z.modes.includes(S.mode)));if(c.length){const n=rnd(c).id;S.list.forEach(y=>{if(y.id===g.id&&(S.mode!=="fun"&&x.role==="main"?y.role==="main":y===x))y.id=n});if(S.plan&&S.plan.main===g.id&&x.role==="main")S.plan.main=n;save()}game()};
+ $("back").onclick=()=>go("list");
+}
+let ac=null,tm=null,round=1,left=0,paused=false;
+function unlock(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
+function tone(f,d,v,wob){try{if(!ac)return;const o=ac.createOscillator(),gn=ac.createGain();o.frequency.value=f;if(wob){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=30;lg.gain.value=180;l.connect(lg);lg.connect(o.frequency);l.start();l.stop(ac.currentTime+d)}o.connect(gn);gn.connect(ac.destination);gn.gain.setValueAtTime(.001,ac.currentTime);gn.gain.exponentialRampToValueAtTime(v,ac.currentTime+.02);gn.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d+.05)}catch(e){}}
+const whistle=()=>tone(2600,.6,.25,true);
+const click=()=>tone(900,.05,.08,false);
+function say(t){if(!S.voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1.05;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
+const mmss=s=>s>=60?Math.floor(s/60)+":"+String(s%60).padStart(2,"0"):String(s);
+function play(){
+ const x=cur();round=1;left=x.secs+5;paused=false;
+ $("scr").innerHTML=`<div class="clock"><div class="lbl" id="rnd"></div><div class="n" id="n"></div><div class="call" id="call">Get ready</div></div>
+ <div class="row"><button class="ghost" id="pause">Pause</button><button class="ghost" id="skip">Next ${x.secs>=120&&x.rounds===2?"half":"round"}</button></div>
+ <button class="ghost" id="stop">End</button>
+ <p class="note">Put the phone in your pocket.</p>`;
+ $("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"Resume":"Pause";if(!paused)unlock()};
+ $("skip").onclick=()=>nextRound();
+ $("stop").onclick=()=>{clearInterval(tm);try{speechSynthesis.cancel()}catch(e){};go("done")};
+ clearInterval(tm);tick();tm=setInterval(()=>{if(!paused)tick()},1000);
+}
+function tick(){
+ const x=cur(),g=byId(x.id);left--;
+ if(!$("rnd")){clearInterval(tm);return}
+ const half=x.secs>=120&&x.rounds===2;
+ $("rnd").textContent=(x.label||g.name)+" · "+(half?"half ":"round ")+round+" of "+x.rounds;
+ if(left>x.secs){$("n").textContent=left-x.secs;$("call").textContent=round===1?"Get ready":"Rest";return}
+ if(left===x.secs){whistle();say(half&&round===1?"Kick off!":"Go!");$("call").textContent="Go!"}
+ $("n").textContent=mmss(left);
+ const every=Math.max(8,Math.floor(Math.min(x.secs,240)/4));
+ if(left>3&&left<x.secs&&left%every===0){const c=rnd(g.calls);$("call").textContent=c;say(c)}
+ if(half&&left===60)say("One minute left");
+ if(left===3)say("3, 2, 1");
+ if(left<=0)nextRound();
+}
+function nextRound(){
+ const x=cur();whistle();
+ if(round>=x.rounds){clearInterval(tm);
+  if(S.li<S.list.length-1){say("Great. Next up.");S.li++;save();go("game");return}
+  say("All done. Great play, everyone!");go("done");return}
+ round++;left=x.secs+x.rest;const half=x.secs>=120&&x.rounds===2;say(half?"Half time. Water break.":"Rest. Round "+round+" next");$("call").textContent=half?"Half time":"Rest";
+}
+function done(){
+ const n=Math.max(1,S.li+1);
+ $("scr").innerHTML=`<div class="win"><h2>All done!</h2><p>${n} game${n>1?"s":""} played. How was it?</p></div>
+ <div class="faces">${[["meh","Boring"],["ok","Okay"],["wow","Super fun"]].map(([k,t],i)=>`<button data-f="${k}" aria-pressed="${S.fun===k}"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffd23f"/><circle cx="14" cy="16" r="2.5" fill="#10231a"/><circle cx="26" cy="16" r="2.5" fill="#10231a"/><path d="${["M12 28h16","M12 26q8 4 16 0","M11 24q9 10 18 0z"][i]}" stroke="#10231a" stroke-width="2.5" fill="${i===2?"#ff3d7f":"none"}" stroke-linecap="round"/></svg>${t}</button>`).join("")}</div>
+ <button class="big" id="claim">Collect points</button>`;
+ document.querySelectorAll(".faces button").forEach(b=>b.onclick=()=>{S.fun=b.dataset.f;save();document.querySelectorAll(".faces button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+ $("claim").onclick=claim;
+}
+function claim(){
+ const before=lvl(S.xp),n=Math.max(1,S.li+1),all=S.li>=S.list.length-1;
+ const pts=10+n*12+Math.min(20,S.players*2)+(S.energy===3?10:0);
+ S.xp+=pts;S.games+=n;S.maxp=Math.max(S.maxp,S.players);
+ if(!S.places.includes(S.where))S.places.push(S.where);
+ if(S.list.slice(0,n).some(x=>byId(x.id).fam==="indian"))S.desi++;
+ if(S.mode==="tourney"&&all)S.cups++;
+ if(S.energy===3&&all)S.power++;
+ const t=dstr(new Date());if(S.last!==t){const y=new Date();y.setDate(y.getDate()-1);S.streak=S.last===dstr(y)?S.streak+1:1;S.last=t}
+ const nb=BD.filter(b=>!S.badges.includes(b[0])&&b[3](S));nb.forEach(b=>S.badges.push(b[0]));
+ S.fun=null;S.list=[];S.li=0;S.plan=null;save();head();
+ const up=lvl(S.xp)>before;
+ $("scr").innerHTML=`<div class="win pop"><h2>+${pts} points</h2><p>${up?"Level up! You are now Level "+lvl(S.xp)+".":"Nice work."}</p></div>
+ ${nb.length?`<div><div class="lbl">New badge</div><div class="badges">${nb.map(b=>`<figure class="pop"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">${ico(b[0])}</svg>${b[1]}</figure>`).join("")}</div></div>`:""}
+ <button class="big" id="again">Plan more play</button>
+ <button class="ghost" id="home">Home</button>`;
+ if(up)say("Level up!");
+ $("again").onclick=()=>go("mix");$("home").onclick=()=>go("home");
+}
+
+// ================= Sports, coolness and pathways =================
+const LADDER=["Play for fun, then join the school team","Inter-school and zonal tournaments","District and state school games (SGFI)","State association age-group trials","Nationals and the Khelo India Youth Games","National teams and pro leagues"];
+const CAREERS=["Player","Coach","PE teacher","Referee or umpire","Physio","Strength and fitness coach","Sports scientist","Performance analyst","Commentator or sports journalist","Event and venue manager","Sports tech and apps"];
+const PRO={kabaddi:"Pro Kabaddi League",khokho:"Ultimate Kho Kho",cricket:"IPL and state T20 leagues",football:"ISL and I-League youth teams",badminton:"Premier Badminton League and BWF junior events",tabletennis:"Ultimate Table Tennis",basketball:"3x3 and national youth leagues",volleyball:"Prime Volleyball League"};
+const START={khokho:"Most schools and district associations run kho-kho teams. Fitness and speed matter most.",kabaddi:"Join a school or club team from about 10. Learn safe tackling from a coach before contact versions.",lagori:"Lagori has growing state and national championships. Start with a school or community team.",football:"Join a grassroots academy or club league from 6 to 8. Small-sided games build skill fastest.",cricket:"Join a club or academy nets from about 8. Many districts run under-14 and under-16 trials.",basketball:"Start at a school or club team. Height helps, but skills and decision-making matter more.",volleyball:"Start at a school team from about 10. Many states have strong school volleyball.",throwball:"Common in Indian schools and popular with girls. School and district events are the main path.",badminton:"Join an academy from 7 to 9. Footwork and lots of practice matter more than gear.",tabletennis:"Join a club from 7 or 8. It's one of the most accessible sports, since a table fits indoors.",tennis:"Start with mini-tennis from 5 to 7. It needs court time and coaching, so it costs more.",athletics:"School sports day is the first step. District athletics meets are open to most kids.",frisbee:"Ultimate is mixed-gender and self-refereed. Join a city club or school team.",skating:"Join a skating academy. Speed skating has school and national championships.",cycling:"Start with club rides and races once road safety is solid."};
+const coolScore=g=>Math.min(5,(g.cool||2)+((S.votes[g.id]||0)>0?1:0));
+function sports(){
+ const sp=G.filter(g=>g.sport).sort((a,b)=>coolScore(b)-coolScore(a));
+ $("scr").innerHTML=`<h2 style="font-size:30px">Explore sports</h2>
+ <p class="note" style="margin:0">How cool kids rate each sport. Sample votes for testing; tap Cool! to add yours.</p>
+ <div class="pl">${sp.map(g=>`<div><b>${g.name}</b><span class="stars" aria-label="${coolScore(g)} of 5">${"★".repeat(coolScore(g))}${"☆".repeat(5-coolScore(g))}</span><button class="ghost" data-sp="${g.id}">Open</button></div>`).join("")}</div>
+ <button class="ghost" id="back">Home</button>`;
+ document.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{S.xsport=b.dataset.sp;go("sport")});
+ $("back").onclick=()=>go("home");
+}
+function sport(){
+ const g=byId(S.xsport||"football");
+ $("scr").innerHTML=`<div class="lbl">${lab(FAMS,g.fam)}</div><div class="card"><h2>${g.name}</h2>
+ <div class="meta"><span>Coolness ${"★".repeat(coolScore(g))}${"☆".repeat(5-coolScore(g))}</span><span>${g.gt||"No gear"}</span><span>Ages ${g.ages[0]} to ${g.ages[1]}+</span><span>${g.team?g.team+" a side":g.min+"+ players"}</span></div>
+ <button class="ghost" id="vote" style="width:100%;margin-top:6px">${S.votes[g.id]?"You think it's cool":"Cool!"}</button></div>
+ <div class="card"><h2 style="font-size:22px">How to start seriously</h2><p style="margin:6px 0 0">${START[g.id]||"Join a school team or local club, and play every week."}</p></div>
+ <div class="card"><h2 style="font-size:22px">The usual path</h2><ol>${LADDER.map(s=>`<li>${s}</li>`).join("")}</ol>${PRO[g.id]?`<p class="note" style="margin:6px 0 0">Pro level: ${PRO[g.id]}.</p>`:""}<p class="note" style="margin:6px 0 0">A typical path in India. Age groups and trial dates differ by sport and state, so check with the sport's association.</p></div>
+ <div class="card"><h2 style="font-size:22px">Careers in sport</h2><div class="meta">${CAREERS.map(c=>`<span>${c}</span>`).join("")}</div><p class="note" style="margin:6px 0 0">Most people in sport don't play professionally. These jobs keep you close to the game.</p></div>
+ <div class="row"><button class="big" id="playit">Plan ${g.name}</button></div>
+ <button class="ghost" id="back">All sports</button>`;
+ $("vote").onclick=()=>{S.votes[g.id]=S.votes[g.id]?0:1;save();sport()};
+ $("playit").onclick=()=>{S.fam=g.fam;S.sport=g.id;if(!g.modes.includes(S.mode))S.mode=g.modes[0];S.open="content";go("mix")};
+ $("back").onclick=()=>go("sports");
+}
+
+// ---------- What's stopping play ----------
+const BK=[
+ ["noise","Noise complaints","A neighbour says we're too loud"],
+ ["rules","Rules on space or time","The association limits where or when"],
+ ["older","Older kids take the space","They push us out or won't share"],
+ ["alone","No one to play with","Friends are busy or far away"],
+ ["slot","No time that works","Classes, homework, tuition"],
+ ["parents","Parents say no","Worried, or want us home"],
+ ["passers","Ball hits passers-by","Walkers, seniors, parked cars"],
+ ["unsafe","Space is unsafe","Glass, traffic, broken stuff"],
+ ["weather","Too hot or rainy","Can't play outside"]
+];
+const BWHEN=[["morn","Mornings"],["after","After school"],["eve","Evenings"],["wknd","Weekends"]];
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clip=(t,n)=>String(t??"").trim().slice(0,n);
+function plan(b){
+ const who=b.who||"", where=b.where||"the play area", me=S.name, whenT=b.when.map(w=>lab(BWHEN,w).toLowerCase()).join(" and ")||"the times we play";
+ const P={
+  noise:{now:["Play quiet games when people are resting.","Move the loud games to the far end, away from windows.","Use a tennis ball or soft ball instead of a hard ball."],btn:["quiet","Show quiet games"],fix:["Nylon nets instead of metal mesh. A ball hitting metal is the loudest sound in most play areas.","Rubber pads or boards on the walls the ball hits most.","Rubber flooring, which also makes falls softer.","A small sign with agreed play hours, so everyone knows the deal."],ally:"Ask a parent to come with you to talk to "+(who||"the neighbour")+" and agree play hours together.",note:["To "+(who||"our neighbour"),`Hello, we're the kids who play at ${where}. Sorry for the noise. Could we agree on times that work for you? We'll keep it quiet outside those hours. We're also asking the association about nylon nets instead of the metal mesh, which should make it a lot quieter. Thank you, ${me} and friends`]},
+  rules:{now:["Find out the exact rule: which space, which hours, and why.","Count how many kids want to play. Numbers help."],fix:["A netted, enclosed play area, so balls and kids stay away from cars and walkers. Rules are often there because there is no enclosure.","Painted zones: where ball games go, and where walking and seating stay clear."],btn:["call","Start a play call to count kids"],ally:"Ask two or three parents to back you. Associations listen to residents more than kids.",note:["To the residents' association",`Dear committee, about ${where}: around ten children would like to play there during ${whenT}. We'd like to propose fixed play hours for a one-month trial. One parent will be the contact each day, we'll keep the noise down after the agreed time, and we'll leave the space clean. Could we discuss this at the next meeting? Thank you, the parents and children of the play group`]},
+  passers:{now:["Move ball games away from paths, gates and seating.","Use a soft ball or tennis ball when people are walking by.","Shout Ball! loudly if one flies out, and say sorry."],btn:["quiet","Show calmer games"],ally:"Ask a parent to raise it with the association before someone gets hurt. It's easier to get a fix agreed early.",fix:["A fully netted, enclosed play area, so the ball can't fly out at seniors, toddlers or cars.","Nylon nets high enough for cricket and football, with a gate that closes.","A path that goes around the play area, not through it.","A sign at the gate: ball games inside the nets only."],note:["To the residents' association",`Dear committee, children play ball games at ${where}, and balls sometimes go onto the path where seniors and small children walk. We'd like to propose enclosing the area with nylon netting and a gate, so balls stay inside and the play area is quieter than with metal mesh. The parents of the play group are happy to help get quotes. Thank you, the parents of the play group`]},
+ older:{now:["Ask to share: half the space each, or turns of 30 minutes.","Invite them to join, or to be the referee."],btn:null,ally:"If anyone pushes, teases or scares you, walk away and tell a trusted adult. Don't argue on your own.",note:null},
+  alone:{now:["Send a play call to find kids your age who are free.","Some games work with just two players."],btn:["call","Start a play call"],ally:"Ask a parent to post in the building's parents group so other families see it.",note:null},
+  slot:{now:["A 10-minute game still counts. Try a quick blast between classes.","Send a play call to find the one slot most kids share."],btn:["short","Mix a 10-minute game"],ally:"Ask parents if one evening a week can be kept free for play.",note:null},
+  parents:{now:["Show them the plan: where, how long and who's coming.","Offer a check-in time, like a message at 6."],btn:null,ally:"Ask a friend's parent who already says yes to talk to yours.",note:["To my parents",`Can I play at ${where} during ${whenT}? I'll be with friends from our building, I'll message you when I get there and be home by the time we agree. Please?`]},
+  unsafe:{now:["Don't play there until it's fixed.","Tell an adult exactly what's wrong and where."],fix:["Replace broken metal mesh with nylon nets: no sharp edges and less noise.","Rubber flooring under climbing or jumping areas."],btn:["indoor","Mix an indoor game"],ally:"A parent can report it to the association or building manager.",note:["To the residents' association",`Dear committee, there is a safety problem at ${where}${who?" ("+who+")":""}. Children play there during ${whenT}. Could it be fixed soon? Thank you, the parents of the play group`]},
+  weather:{now:["Switch to indoor games in a corridor or a small room.","In summer, play early in the morning or after sunset."],btn:["indoor","Mix an indoor game"],ally:"Ask the association if the clubhouse or a covered area can be used on hot or rainy days.",note:null}
+ };
+ return P[b.type];
+}
+function blockers(){
+ const open=S.blocks.filter(b=>!b.done),sorted=S.blocks.filter(b=>b.done);
+ $("scr").innerHTML=`<h2 style="font-size:30px">What's stopping play?</h2>
+ <div class="panel"><div class="lbl">Pick what's in the way</div><div class="opt">${BK.map(([v,t,s])=>`<button data-b="${v}" aria-pressed="${S.btype===v}">${t}<span>${s}</span></button>`).join("")}</div>
+ <label class="lbl" for="bwho">Who or what exactly? (optional)</label><input id="bwho" maxlength="60" placeholder="Like: aunty in flat 302, or the security guard" value="${esc(S.bwho)}">
+ <label class="lbl" for="bwhere">Where do you play?</label><input id="bwhere" maxlength="40" placeholder="Like: the lawn near Tower B" value="${esc(S.bwhere)}">
+ <div class="lbl">When does it happen?</div><div class="chips">${BWHEN.map(([v,t])=>`<button class="chip" data-w="${v}" aria-pressed="${S.bwhen.includes(v)}">${t}</button>`).join("")}</div>
+ <button class="big" id="bgo" ${S.btype?"":"disabled"}>Get a plan</button></div>
+ ${open.length?`<div><div class="lbl">Still in the way</div><div class="pl">${open.map(b=>`<div><b>${esc(lab(BK,b.type))}</b><span>${esc(b.date)}</span><button class="ghost" data-open="${b.id}">Plan</button></div>`).join("")}</div></div>`:""}
+ ${sorted.length?`<p class="note">${sorted.length} sorted so far. Nice work, Captain.</p>`:""}
+ <button class="ghost" id="back">Home</button>`;
+ document.querySelectorAll("[data-b]").forEach(x=>x.onclick=()=>{keepB();S.btype=x.dataset.b;save();blockers()});
+ document.querySelectorAll("[data-w]").forEach(x=>x.onclick=()=>{keepB();const v=x.dataset.w;S.bwhen=S.bwhen.includes(v)?S.bwhen.filter(y=>y!==v):S.bwhen.concat(v);save();blockers()});
+ document.querySelectorAll("[data-open]").forEach(x=>x.onclick=()=>{S.bcur=+x.dataset.open;go("bplan")});
+ $("bgo").onclick=()=>{keepB();if(!S.btype)return;const b={id:Date.now(),type:S.btype,who:S.bwho,where:S.bwhere,when:S.bwhen.slice(),date:new Date().toLocaleDateString(undefined,{day:"numeric",month:"short"}),done:false};S.blocks.unshift(b);S.blocks=S.blocks.slice(0,20);S.bcur=b.id;S.btype="";S.bwho="";S.bwhen=[];save();go("bplan")};
+ $("back").onclick=()=>go("home");
+}
+function keepB(){if($("bwho")){S.bwho=clip($("bwho").value,60);S.bwhere=clip($("bwhere").value,40)}}
+function copyBtn(id,text){const b=$(id);if(!b)return;b.onclick=()=>{const ta=$(id+"t");try{navigator.clipboard.writeText(text).then(()=>{b.textContent="Copied"},()=>{ta.select();b.textContent="Select and copy"})}catch(e){ta.select();b.textContent="Select and copy"}}}
+function bplan(){
+ const b=S.blocks.find(x=>x.id===S.bcur);if(!b){go("blockers");return}
+ const p=plan(b);
+ $("scr").innerHTML=`<div class="lbl">Plan for: ${esc(lab(BK,b.type))}${b.who?" · "+esc(b.who):""}</div>
+ <div class="card"><h2 style="font-size:26px">You can do this now</h2><ol>${p.now.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+ ${p.btn?`<button class="ghost" id="bact" style="width:100%;margin-top:8px">${esc(p.btn[1])}</button>`:""}</div>
+ ${p.fix?`<div class="card"><h2 style="font-size:26px">Change the space</h2><p class="note" style="margin:4px 0">Ideas for parents to take to the association.</p><ol>${p.fix.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`:""}
+ <div class="card"><h2 style="font-size:26px">Get a grown-up on your side</h2><p style="margin:6px 0 0">${esc(p.ally)}</p></div>
+ ${p.note?`<div class="card"><h2 style="font-size:26px">A note a parent can send</h2><p class="note" style="margin:4px 0">${esc(p.note[0])}</p><textarea id="cpyt" readonly rows="6">${esc(p.note[1])}</textarea><button class="ghost" id="cpy" style="width:100%;margin-top:8px">Copy the note</button></div>`:""}
+ <button class="big" id="bdone">${b.done?"Mark as still in the way":"We sorted it!"}</button>
+ <button class="ghost" id="back">All blockers</button>`;
+ if(p.note)copyBtn("cpy",p.note[1]);
+ if(p.btn)$("bact").onclick=()=>{const a=p.btn[0];if(a==="call"){go("pcall");return}if(a==="quiet"){S.energy=1;S.quiet=true;S.mode="fun";S.open="content"}if(a==="short"){S.when="after";S.mins=20;S.open="time"}if(a==="indoor"){S.where="apt";S.spot="club";applySpot();S.open="space"}go("mix")};
+ $("bdone").onclick=()=>{b.done=!b.done;if(b.done){S.solved++;award()}save();if(b.done){say("Nice work, Captain!");go("blockers")}else bplan()};
+ $("back").onclick=()=>go("blockers");
+}
+function award(){const nb=BD.filter(x=>!S.badges.includes(x[0])&&x[3](S));nb.forEach(x=>S.badges.push(x[0]));if(nb.length)S.xp+=20;head()}
+
+// ---------- Play call: get everyone there at the same time ----------
+const ACT=[["captain","Captain games",4,[6,14]],["football","Football",6,[6,14]],["cricket","Cricket",6,[7,14]],["badminton","Badminton",2,[8,14]],["cycling","Cycling",2,[6,14]],["skating","Skating",2,[6,14]],["khokho","Kho-kho",8,[7,14]],["kabaddi","Kabaddi",6,[8,14]],["lagori","Lagori",6,[6,14]]];
+const DAYS=[["today","Today"],["tom","Tomorrow"],["sat","Saturday"],["sun","Sunday"]];
+const dayT=v=>{const t=lab(DAYS,v);return v==="today"||v==="tom"?t.toLowerCase():"on "+t};
+const kidsN=n=>n+(n===1?" kid":" kids");
+const SLOTS=[["4","4 to 5 pm"],["5","5 to 6 pm"],["6","6 to 7 pm"]];
+const GEN=[["all","Everyone"],["girls","Girls"],["boys","Boys"]];
+const LVL=[[1,"Beginners"],[2,"Mixed"],[3,"Advanced"]];
+const SAMPLE=[
+ {n:"A",age:9,g:"girl",sk:2,fit:2,sl:["5","6"]},{n:"K",age:10,g:"boy",sk:3,fit:3,sl:["5"]},{n:"M",age:8,g:"girl",sk:1,fit:1,sl:["4","5"]},
+ {n:"R",age:11,g:"boy",sk:2,fit:2,sl:["5","6"]},{n:"S",age:10,g:"girl",sk:2,fit:3,sl:["5"]},{n:"V",age:13,g:"boy",sk:3,fit:3,sl:["6"]},
+ {n:"P",age:9,g:"boy",sk:1,fit:2,sl:["4","5"]},{n:"T",age:12,g:"girl",sk:3,fit:2,sl:["6"]},{n:"D",age:7,g:"boy",sk:1,fit:1,sl:["4"]}
+];
+function pcall(){
+ const c=S.call;
+ $("scr").innerHTML=`<h2 style="font-size:30px">Send a play call</h2>
+ <div class="panel">
+ <div class="lbl">What are we playing?</div><div class="chips">${ACT.map(([v,t])=>`<button class="chip" data-c="act" data-v="${v}" aria-pressed="${c.act===v}">${t}</button>`).join("")}</div>
+ <label class="lbl" for="cwhere">Where?</label><input id="cwhere" maxlength="40" placeholder="Like: the lawn near Tower B" value="${esc(c.where)}">
+ <div class="lbl">Which day?</div><div class="chips">${DAYS.map(([v,t])=>`<button class="chip" data-c="day" data-v="${v}" aria-pressed="${c.day===v}">${t}</button>`).join("")}</div>
+ <div class="lbl">Time slots to offer</div><div class="chips">${SLOTS.map(([v,t])=>`<button class="chip" data-c="slots" data-v="${v}" aria-pressed="${c.slots.includes(v)}">${t}</button>`).join("")}</div>
+ <div class="lbl">Ages from ${c.a0} to ${c.a1}</div><div class="step"><button id="a0m" aria-label="Lower youngest age">−</button><output>${c.a0}</output><button id="a0p" aria-label="Raise youngest age">+</button><span style="flex:1"></span><button id="a1m" aria-label="Lower oldest age">−</button><output>${c.a1}</output><button id="a1p" aria-label="Raise oldest age">+</button></div>
+ <div class="lbl">Who's it for?</div>${tri(GEN,c.gen,"gen")}
+ <div class="lbl">Level</div>${tri(LVL,c.lvl,"lvl")}
+ <div class="lbl">Energy</div>${tri(EN.map(([v,t])=>[v,t]),c.en,"en")}
+ </div>
+ <button class="big" id="cgo">Make the invite</button>
+ <button class="ghost" id="back">Home</button>`;
+ document.querySelectorAll("[data-c]").forEach(x=>x.onclick=()=>{keepC();const k=x.dataset.c,v=x.dataset.v;if(k==="slots")c.slots=c.slots.includes(v)?c.slots.filter(y=>y!==v):c.slots.concat(v);else c[k]=v;save();pcall()});
+ document.querySelectorAll(".tri [data-k]").forEach(x=>x.onclick=()=>{keepC();c[x.dataset.k]=x.dataset.k==="gen"?x.dataset.v:+x.dataset.v;save();pcall()});
+ const age=(k,d)=>()=>{keepC();c[k]=Math.max(5,Math.min(16,c[k]+d));if(c.a0>c.a1){if(k==="a0")c.a1=c.a0;else c.a0=c.a1}save();pcall()};
+ $("a0m").onclick=age("a0",-1);$("a0p").onclick=age("a0",1);$("a1m").onclick=age("a1",-1);$("a1p").onclick=age("a1",1);
+ $("cgo").onclick=()=>{keepC();if(!c.slots.length)c.slots=["5"];save();go("pinvite")};
+ $("back").onclick=()=>go("home");
+}
+function keepC(){if($("cwhere"))S.call.where=clip($("cwhere").value,40)}
+function invite(){
+ const c=S.call,a=lab(ACT,c.act);
+ return `Play call from ${S.name}: ${a} at ${c.where||"our play area"}, ${dayT(c.day)}. Ages ${c.a0} to ${c.a1}${c.gen==="all"?"":", "+lab(GEN,c.gen).toLowerCase()+" only"}, ${lab(LVL,c.lvl).toLowerCase()} level, ${lab(EN,c.en).toLowerCase()}. Which slot works for your child? ${c.slots.map(s=>lab(SLOTS,s)).join(" / ")}. Reply with your child's first initial, age and slot. Parents, please keep an eye out.`;
+}
+function pinvite(){
+ const t=invite();
+ $("scr").innerHTML=`<h2 style="font-size:30px">Your invite</h2>
+ <p style="margin:0">Give this to a parent to post in the building's parents group. Kids don't message strangers in Captain.</p>
+ <textarea id="cpyt" readonly rows="7">${esc(t)}</textarea>
+ <a class="big wa" id="wa" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Share on WhatsApp</a>
+ <button class="ghost" id="cpy">Copy for other apps</button>
+ <p class="note" style="margin:0">WhatsApp opens with the invite ready. The parent picks the group and taps send.</p>
+ <button class="ghost" id="see">See who's coming</button>
+ <button class="ghost" id="back">Change the call</button>`;
+ copyBtn("cpy",t);
+ $("see").onclick=()=>go("pmatch");$("back").onclick=()=>go("pcall");
+}
+function fitsCall(k){const c=S.call;return k.age>=c.a0&&k.age<=c.a1&&(c.gen==="all"||(c.gen==="girls"?k.g==="girl":k.g==="boy"))}
+function pmatch(){
+ const c=S.call,a=ACT.find(x=>x[0]===c.act)||ACT[0],need=a[2];
+ const all=S.replies.length?S.replies:SAMPLE, sample=!S.replies.length;
+ const inK=all.filter(fitsCall), outK=all.length-inK.length;
+ const rows=c.slots.map(s=>{const ks=inK.filter(k=>k.sl.includes(s));return {s,ks}});
+ const best=rows.slice().sort((x,y)=>y.ks.length-x.ks.length)[0];
+ const max=Math.max(1,...rows.map(r=>r.ks.length));
+ const ks=best?best.ks:[];
+ const ages=ks.map(k=>k.age),spread=ages.length?Math.max(...ages)-Math.min(...ages):0;
+ const girls=ks.filter(k=>k.g==="girl").length,boys=ks.length-girls;
+ const sk=[1,2,3].map(l=>ks.filter(k=>k.sk===l).length),low=ks.filter(k=>k.fit===1).length;
+ const tips=[];
+ if(ks.length<need)tips.push(`${lab(ACT,c.act)} needs at least ${need}. Only ${ks.length} can make the best slot, so invite a few more or pick a game for fewer players.`);
+ else tips.push(`${kidsN(ks.length)} can make ${lab(SLOTS,best.s)}. That's enough for ${lab(ACT,c.act)}.`);
+ if(spread>=4)tips.push(`Ages run from ${Math.min(...ages)} to ${Math.max(...ages)}. Split into an older and a younger group, or make the older kids team captains.`);
+ if(sk[0]&&sk[2])tips.push(`Beginners and strong players together: mix them evenly in teams, and give the strong players a harder rule.`);
+ if(low>=2)tips.push(`${low} kids tire fast. Plan short rounds with water breaks.`);
+ if(c.gen==="all"&&ks.length>=4&&Math.min(girls,boys)<=1)tips.push(`Only ${Math.min(girls,boys)} ${girls<boys?"girl":"boy"} in this slot. Ask a parent to invite a friend so no one is the only one.`);
+ const gameIdeas=c.act==="captain"?G.filter(g=>ks.length>=g.min&&Math.abs(g.e-c.en)<=1&&g.ages[0]<=Math.min(...ages,99)).slice(0,3).map(g=>g.name):[];
+ $("scr").innerHTML=`<h2 style="font-size:30px">Who's coming</h2>
+ <p class="note" style="margin:0">${sample?"Sample replies for testing. Add real ones below.":"Replies you've added."} ${outK?outK+" didn't match the age or group set for this call.":""}</p>
+ <div class="pl">${rows.map(r=>`<div class="${r===best?"now":""}"><b>${lab(SLOTS,r.s)}</b><span style="flex:2;min-width:120px"><i style="display:block;height:10px;border-radius:5px;background:var(--pink);width:${r.ks.length/max*100}%"></i></span><span>${kidsN(r.ks.length)}</span></div>`).join("")}</div>
+ ${best&&ks.length?`<div class="card"><h2 style="font-size:24px">Best slot: ${lab(SLOTS,best.s)}</h2>
+ <div class="meta"><span>Ages ${Math.min(...ages)} to ${Math.max(...ages)}</span><span>${girls} girls, ${boys} boys</span><span>Skill: ${sk[0]} new, ${sk[1]} okay, ${sk[2]} strong</span></div>
+ ${tips.map(t=>`<p class="twist">${esc(t)}</p>`).join("")}
+ ${gameIdeas.length?`<p style="margin:8px 0 0"><b>Games that fit this group:</b> ${gameIdeas.join(", ")}</p>`:""}</div>`:`<p>No one matches yet.</p>`}
+ <details class="panel"><summary class="lbl" style="cursor:pointer">Add a reply</summary>
+ <div class="row"><input id="rn" maxlength="2" placeholder="Initial" aria-label="Child's initial"><input id="ra" type="number" min="4" max="17" placeholder="Age" aria-label="Age"></div>
+ <div class="lbl">Girl or boy</div>${tri([["girl","Girl"],["boy","Boy"]],S.rg,"rg")}
+ <div class="lbl">Skill</div>${tri(SKILL,S.rsk,"rsk")}
+ <div class="lbl">Fitness</div>${tri(STAM,S.rfit,"rfit")}
+ <div class="lbl">Slots they can make</div><div class="chips">${c.slots.map(s=>`<button class="chip" data-rs="${s}" aria-pressed="${S.rsl.includes(s)}">${lab(SLOTS,s)}</button>`).join("")}</div>
+ <button class="ghost" id="radd">Add reply</button>${S.replies.length?`<button class="ghost" id="rclr">Clear my replies</button>`:""}</details>
+ ${best&&ks.length>=need?`<button class="big" id="lock">Lock ${lab(SLOTS,best.s)}</button>`:""}
+ <button class="ghost" id="back">Back to the invite</button>`;
+ const det=document.querySelector("details");if(S.ropen)det.open=true;det.ontoggle=()=>{S.ropen=det.open;save()};
+ document.querySelectorAll("details .tri [data-k]").forEach(x=>x.onclick=()=>{keepR();S[x.dataset.k]=x.dataset.k==="rg"?x.dataset.v:+x.dataset.v;save();pmatch()});
+ document.querySelectorAll("[data-rs]").forEach(x=>x.onclick=()=>{keepR();const v=x.dataset.rs;S.rsl=S.rsl.includes(v)?S.rsl.filter(y=>y!==v):S.rsl.concat(v);save();pmatch()});
+ $("radd").onclick=()=>{keepR();const age=+S.ra;if(!S.rn||!(age>=4&&age<=17)||!S.rsl.length){$("radd").textContent="Add initial, age and a slot";return}S.replies.push({n:S.rn.slice(0,2).toUpperCase(),age,g:S.rg,sk:S.rsk,fit:S.rfit,sl:S.rsl.slice()});S.rn="";S.ra="";S.rsl=[];save();pmatch()};
+ if($("rclr"))$("rclr").onclick=()=>{S.replies=[];save();pmatch()};
+ if($("lock"))$("lock").onclick=()=>{S.calls++;S.maxcall=Math.max(S.maxcall,ks.length);award();save();const t=`Locked: ${lab(ACT,c.act)} at ${c.where||"our play area"}, ${dayT(c.day)} ${lab(SLOTS,best.s)}. ${kidsN(ks.length)} coming. See you there!`;
+  $("scr").innerHTML=`<div class="win pop"><h2>Play is on!</h2><p>${esc(t)}</p></div><textarea id="cpyt" readonly rows="4">${esc(t)}</textarea><a class="big wa" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Share on WhatsApp</a><button class="ghost" id="cpy">Copy for other apps</button><button class="ghost" id="mixit">Plan play for this crew</button><button class="ghost" id="home">Home</button>`;
+  copyBtn("cpy",t);if($("mixit"))$("mixit").onclick=()=>{S.players=ks.length;S.a0=Math.min(...ages);S.a1=Math.max(...ages);S.gmix=girls===ks.length?"girls":boys===ks.length?"boys":"mixed";S.girls=girls;S.energy=c.en;S.skill=sk[2]>sk[0]?3:sk[0]>ks.length/2?1:2;S.stam=low>=ks.length/3?1:2;S.open="content";go("mix")};$("home").onclick=()=>go("home")};
+ $("back").onclick=()=>go("pinvite");
+}
+function keepR(){if($("rn")){S.rn=clip($("rn").value,2);S.ra=$("ra").value}}
+
+
+// ================= Where we play: streets, apartments, schools =================
+const shareRow=(id,text)=>`<textarea id="${id}t" readonly rows="6">${esc(text)}</textarea><div class="row"><a class="big wa" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Share on WhatsApp</a><button class="ghost" id="${id}">Copy</button></div>`;
+const ckl=(key,items)=>`<div class="checks">${items.map((t,i)=>`<label class="ck"><input type="checkbox" data-ck="${key}${i}" ${S.ticks[key+i]?"checked":""}> <span>${t}</span></label>`).join("")}</div>`;
+function bindTicks(){document.querySelectorAll("[data-ck]").forEach(c=>c.onchange=()=>{S.ticks[c.dataset.ck]=c.checked;save()})}
+const tabs=(cur,list,key)=>`<div class="chips tabs">${list.map(([v,t])=>`<button class="chip" data-tab="${key}" data-v="${v}" aria-pressed="${cur===v}">${t}</button>`).join("")}</div>`;
+function bindTabs(fn){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S[b.dataset.tab]=b.dataset.v;save();fn()})}
+function where(){
+ $("scr").innerHTML=`<h2 style="font-size:30px">Where we play</h2>
+ <p style="margin:0">Pick where your kids live or learn. Each one has its own kit.</p>
+ <div class="pl">
+ <div><b>Independent houses and streets</b><button class="ghost" data-w="street">Open</button></div>
+ <div><b>Apartment complex</b><button class="ghost" data-w="apt">Open</button></div>
+ <div><b>School</b><button class="ghost" data-w="school">Open</button></div></div>
+ <button class="ghost" id="back">Home</button>`;
+ document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>go(b.dataset.w));
+ $("back").onclick=()=>go("home");
+}
+// ---- Independent houses ----
+const MOD=[["Chalk court","Hopscotch, four square and target circles drawn on a driveway or lane. Redraw any time.","Driveway or lane","Very low"],
+ ["Rebound wall","Paint a target and a line on a blank wall for catching, kicking and throwing practice.","One wall, 3 m of ground","Low"],
+ ["Fold-away goals","Small pop-up goals that pack flat, for football or hockey on a lane.","Lane or small yard","Low"],
+ ["Balance trail","Planks, bricks and old tyres laid as a path to walk, hop and balance on.","Corner of a yard","Low, from scrap"],
+ ["Tyre stack and climb","Bolted, painted tyres to climb, sit in and jump between, the way Anthill builds them.","Small yard or corner","Low to medium"],
+ ["Wall-mounted hoop","A mini hoop on a gate or wall, for basketball with a soft ball.","Gate or wall","Low"],
+ ["Rope and net strip","A rope across a lane for throwball, badminton or volleyball, taken down after play.","Lane, 6 m","Very low"]];
+const SAFE_STREET=["Play only in daylight, on a quiet street, never a bus or through route","Two adult stewards in bright vests, one at each end of the street","Cones or a rope at both ends, so cars stop and wait","Cars move only at walking pace, with a steward walking alongside","Soft balls only, nothing hard near windows or parked cars","Water, a small first-aid kit and the emergency number 112 written down","Every child's parent knows where they are and when play ends","No child leaves with anyone their parent hasn't named"];
+function street(){
+ const tab=S.stab||"open";
+ const letter=`Dear neighbours, the children on our street would love a safe place to play. We'd like to try a play street: closing our stretch to cars for ${S.stHours||"2 hours"} every ${S.stDay||"Sunday morning"}, with two adults at each end as stewards. Cars belonging to residents can still get in and out at walking pace. If you're happy for us to try this for 3 months, please reply or sign below. If you have worries, tell us, and we'll work them out together. Thank you, the families of our street`;
+ $("scr").innerHTML=`<h2 style="font-size:30px">Houses and streets</h2>
+ ${tabs(tab,[["open","Open streets"],["mod","Small-space play"],["safe","Safety"]],"stab")}
+ ${tab==="open"?`
+ <div class="card"><h2 style="font-size:24px">Start a play street</h2>
+ <p style="margin:6px 0 0">A play street closes one quiet street to cars for a few hours a week, run by the residents. It works in the UK and New York, and Bengaluru has run Open Streets with the city's transport directorate.</p>
+ ${ckl("st",["Find 3 or 4 families who want it, and a quiet stretch with no bus route","Pick a regular slot, like Sunday 7 to 9 am","Send the letter below to every house on the stretch","Collect yeses, and talk to anyone worried before you start","Ask the ward office or traffic police about permission. For bigger events, approach DULT, the state urban transport directorate","Name 2 stewards per session and get bright vests and cones","Run it every week for 3 months, so it becomes a habit"])}</div>
+ <div class="row"><label class="lbl" for="sth">How long?</label><select id="sth">${["1 hour","2 hours","3 hours"].map(x=>`<option ${S.stHours===x?"selected":""}>${x}</option>`).join("")}</select><label class="lbl" for="std">When?</label><select id="std">${["Sunday morning","Saturday evening","weekday evening"].map(x=>`<option ${S.stDay===x?"selected":""}>${x}</option>`).join("")}</select></div>
+ <div class="card"><h2 style="font-size:22px">Letter to neighbours</h2>${shareRow("cpy",letter)}</div>
+ <div class="card"><h2 style="font-size:22px">On the day</h2><ul class="ul"><li>Steward 1 and 2: one at each end with cones and a vest.</li><li>Game leader: a parent or kid captain runs Captain's playlist.</li><li>Kit keeper: chalk, soft balls, rope, water.</li><li>Clean-up: leave the street cleaner than you found it.</li></ul><button class="big" id="plan">Plan games for the street</button></div>`:""}
+ ${tab==="mod"?`<p style="margin:0">Ideas for small spaces. Each one works for several games, packs away or costs very little.</p>
+ <div class="pl">${MOD.map(m=>`<div style="display:block"><b>${m[0]}</b><p style="margin:4px 0">${m[1]}</p><span>${m[2]} · Cost: ${m[3]}</span></div>`).join("")}</div>
+ <p class="note">Groups like Anthill Creations build low-cost playgrounds from upcycled tyres and drums.</p>`:""}
+ ${tab==="safe"?`<div class="card"><h2 style="font-size:24px">Child safety checklist</h2>${ckl("ss",SAFE_STREET)}</div><p class="tip">If any child is hurt, call 112 and the child's parent straight away.</p>`:""}
+ <button class="ghost" id="back">Where we play</button>`;
+ bindTabs(street);bindTicks();if($("cpy"))copyBtn("cpy",letter);
+ if($("sth")){$("sth").onchange=e=>{S.stHours=e.target.value;save();street()};$("std").onchange=e=>{S.stDay=e.target.value;save();street()}}
+ if($("plan"))$("plan").onclick=()=>{S.where="comm";S.spot="pground";applySpot();S.gear=1;S.when="weekend";S.mins=60;S.mode="fun";S.open="content";go("mix")};
+ $("back").onclick=()=>go("where");
+}
+// ---- Apartment complexes ----
+const ZONES=["Lawn","Podium","Terrace","Clubhouse","Court","Driveway loop"];
+const HOURS=["6 to 8 am","4 to 6 pm","6 to 7:30 pm","Weekend mornings","Weekend evenings"];
+const RULES=["Soft balls only after 7 pm","No ball games near parked cars","Cricket only inside the nets","Quiet games during afternoon rest hours","Kids clean up after play","A parent on duty during group games"];
+const EVENTS=[["Jan","Republic Day relay day","Relays and kho-kho, mixed teams"],["Feb","Badminton doubles","Pairs mixed by age"],["Apr","Summer camp sign-up","Plan May sessions with Captain"],["May","Summer league","Weekly football and box cricket"],["Aug","Independence Day sports day","Races, lagori, tug of war"],["Oct","Indian games week","Kabaddi, langdi, rumal jhapatti"],["Nov","Children's Day cup","A tournament run by kid captains"],["Dec","Winter cup","Season finals and awards"]];
+const AGEB=["Under 8","8 to 11","12 to 14"];
+const KADULT=[["kid","To the association, from kids",`Dear committee, we're the kids of the complex. We'd like a regular time and place to play. We promise to use soft balls near the cars, keep the noise down in rest hours and clean up after. Could we come to the next meeting to talk about it? Thank you, the kids' sports committee`],
+ ["sorry","To a neighbour, from kids",`Hello, we're sorry our ball hit your car or window. We'll play further away and use a soft ball. Please tell us if it happens again. Sorry, the kids from the play group`],
+ ["thanks","Thank you, from kids",`Thank you for letting us use the lawn for our games. We had a great time, and we cleaned up afterwards. From the kids' sports committee`],
+ ["adult","From adults to kids",`Hi kids, a reminder that the lawn is yours from 4 to 6 pm on weekdays and on weekend mornings. Soft balls only near the cars, please. Have fun! From the association`]];
+function apt(){
+ const tab=S.atab||"charter";
+ const z=S.az||[],hr=S.ah||[],ru=S.ar||[];
+ const prop=`Dear committee, the parents and children of our complex propose a play charter. Play areas: ${z.join(", ")||"to agree"}. Play hours: ${hr.join(", ")||"to agree"}. Rules: ${ru.join("; ")||"to agree"}. We'll set up a kids' sports committee with one parent per tower, run a few events a year for every age group, and review the charter after 3 months. Could we discuss this at the next meeting? Thank you, the parents of the play group`;
+ $("scr").innerHTML=`<h2 style="font-size:30px">Apartment complex</h2>
+ ${tabs(tab,[["charter","Play charter"],["rwa","RWA and committee"],["events","Events"],["talk","Kids and adults"]],"atab")}
+ ${tab==="charter"?`<p style="margin:0">Agree when and where kids can play, so nobody argues every evening.</p>
+ <div class="lbl">Play areas</div><div class="chips">${ZONES.map(x=>`<button class="chip" data-m="az" data-v="${x}" aria-pressed="${z.includes(x)}">${x}</button>`).join("")}</div>
+ <div class="lbl">Play hours</div><div class="chips">${HOURS.map(x=>`<button class="chip" data-m="ah" data-v="${x}" aria-pressed="${hr.includes(x)}">${x}</button>`).join("")}</div>
+ <div class="lbl">House rules</div><div class="chips">${RULES.map(x=>`<button class="chip" data-m="ar" data-v="${x}" aria-pressed="${ru.includes(x)}">${x}</button>`).join("")}</div>
+ <div class="card"><h2 style="font-size:22px">Proposal for the association</h2>${shareRow("cpy",prop)}</div>`:""}
+ ${tab==="rwa"?`<div class="card"><h2 style="font-size:24px">Working with the RWA</h2>${ckl("rw",["Form a kids' sports committee: one parent per tower plus two kid captains","Fix one small thing first, like a net or a sign, and show it works for a month","Bring numbers to the meeting: how many kids want to play, which hours","Propose the play charter and a 3-month trial","Ask for a small yearly budget for kit and events","Report back after 3 months: kids playing, complaints, fixes made"])}</div>
+ <p class="twist">Lesson from The Ugly Indian: start small, stay polite, and let the fix prove itself before asking for more.</p>
+ <button class="ghost" id="bk">Log what's in the way</button>`:""}
+ ${tab==="events"?`<p style="margin:0">A year of events, each with slots for every age group and a girls-only slot.</p>
+ <div class="pl">${EVENTS.map(e=>`<div style="display:block"><b>${e[0]}: ${e[1]}</b><p style="margin:4px 0">${e[2]}</p><span>${AGEB.join(" · ")} · Girls-only slot</span></div>`).join("")}</div>
+ <button class="big" id="tour">Plan a tournament</button>`:""}
+ ${tab==="talk"?`<p style="margin:0">Notes that help kids and adults sort things out politely.</p>
+ ${tabs(S.akt||"kid",KADULT.map(k=>[k[0],k[1]]),"akt")}
+ <div class="card">${shareRow("cpy",(KADULT.find(k=>k[0]===(S.akt||"kid"))||KADULT[0])[2])}</div>
+ <div class="card"><h2 style="font-size:22px">Kids' requests board</h2>
+ <div class="row"><input id="kreq" maxlength="80" placeholder="Like: a basketball hoop near Tower C"><button class="ghost" id="kadd" style="flex:none">Add</button></div>
+ <ul class="ul">${(S.kreqs||[]).map((r,i)=>`<li>${esc(r)} <button class="ghost mini" data-kdel="${i}">Remove</button></li>`).join("")||"<li>No requests yet.</li>"}</ul>
+ <p class="note">Bring these to the committee meeting.</p></div>`:""}
+ <button class="ghost" id="back">Where we play</button>`;
+ bindTabs(apt);bindTicks();
+ document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const k=b.dataset.m,v=b.dataset.v;S[k]=(S[k]||[]).includes(v)?S[k].filter(x=>x!==v):(S[k]||[]).concat(v);save();apt()});
+ if($("cpy"))copyBtn("cpy",tab==="charter"?prop:(KADULT.find(k=>k[0]===(S.akt||"kid"))||KADULT[0])[2]);
+ if($("bk"))$("bk").onclick=()=>go("blockers");
+ if($("tour"))$("tour").onclick=()=>{S.where="apt";S.spot="lawn";applySpot();S.when="weekend";S.mins=90;S.mode="tourney";S.open="content";go("mix")};
+ if($("kadd"))$("kadd").onclick=()=>{const v=clip($("kreq").value,80);if(!v)return;S.kreqs=(S.kreqs||[]).concat(v).slice(-20);save();apt()};
+ document.querySelectorAll("[data-kdel]").forEach(b=>b.onclick=()=>{S.kreqs.splice(+b.dataset.kdel,1);save();apt()});
+ $("back").onclick=()=>go("where");
+}
+// ---- Schools ----
+const PROPS=[["Cones and spots","Mark stations, lanes and targets"],["Hoops","Jump-through, target throws, safe zones"],["Bean bags","Throwing and catching with no bounce or noise"],["Chalk grids","Hopscotch, four square, number grids"],["Skipping ropes","Whole-class skipping, rope river"],["Soft balls","Indoor-safe throwing and passing"]];
+const STATIONS=[["Bean bag toss","Throw into hoops from 3 lines; score by line"],["Skipping","Count skips in 30 seconds"],["Cone dribble","Weave a ball through cones and back"],["Stapu grid","Hop the chalk grid without touching lines"],["Balance line","Walk a chalk line heel to toe, then backwards"],["Wall pass","Throw and catch against a wall, count in a row"],["Star jumps and squats","Fitness station, count together"],["Rumal grab","Pairs race to grab a handkerchief"]];
+function school(){
+ const tab=S.sctab||"class";
+ const n=S.cls||40,area=S.area||200,mins=S.pmins||35;
+ const playMins=Math.max(5,mins-8);
+ const st=Math.max(2,Math.min(8,Math.ceil(n/6))),per=Math.ceil(n/st),rot=Math.max(2,Math.floor(playMins/st));
+ const lineActive=Math.round(playMins*0.2),stActive=Math.round(playMins*0.7);
+ const kpm=(n/area).toFixed(2),kph=Math.round(n/(mins/60));
+ const sqm=area/n;
+ const crowd=sqm<2?"Very tight: use stations on the spot, like skipping, balance and bean bags, and keep running games for outside.":sqm<4?"Tight but fine for stations and relays in lanes.":"Room for running games and relays.";
+ const tlet=`Dear sir or madam, our school ${S.scName||"(school name)"} has ${n} children per class and no playground of its own. We'd like to use ${S.scGround||"the nearby municipal ground"} on weekday mornings between 9 am and 12 noon, when it is usually empty. Our PE teacher will supervise at all times, we'll bring our own equipment, and we'll leave the ground clean. We'd be glad to share our timetable and sign an agreement. Could we meet to discuss this? Thank you, the Principal`;
+ const kids=S.tbKids||30,routes=S.tbRoutes||3,van=12,vans=Math.ceil(kids/van);
+ $("scr").innerHTML=`<h2 style="font-size:30px">School</h2>
+ ${tabs(tab,[["class","Whole class"],["space","Limited space"],["ground","Find a ground"],["stay","Stay back and play"]],"sctab")}
+ ${tab==="class"?`<p style="margin:0">Get every child moving at once, in the space and time you have.</p>
+ <div class="lbl">Children in the class</div>${stepper("cl",n,"children")}
+ <div class="lbl">Space in square metres (a classroom is about 50, a hall about 200)</div>${stepper("ar",area,"space")}
+ <div class="lbl">Period</div>${tri([[15,"15 min"],[35,"35 min"],[45,"45 min"]],mins,"pmins")}
+ <div class="mix"><div class="dial"><small>Stations</small><b>${st} stations</b><small>About ${per} kids each, swap every ${rot} min</small></div><div class="dial"><small>Active minutes per child</small><b>${stActive} min</b><small>Rough estimate, vs about ${lineActive} min when kids wait in one line</small></div>
+ <div class="dial"><small>Kids per square metre</small><b>${kpm}</b><small>${sqm.toFixed(1)} sq m each</small></div><div class="dial"><small>Kids per hour</small><b>${kph}</b><small>through this space</small></div></div>
+ <p class="twist">${crowd}</p>
+ <div class="card"><h2 style="font-size:22px">Station plan</h2><ol>${STATIONS.slice(0,st).map(s=>`<li><b>${s[0]}:</b> ${s[1]}</li>`).join("")}</ol><p class="note" style="margin:6px 0 0">Whistle means freeze. Two whistles means move to the next station. 8 minutes go on lining up and getting back to class.</p></div>
+ <div class="card"><h2 style="font-size:22px">Props that keep everyone busy</h2><ul class="ul">${PROPS.map(p=>`<li><b>${p[0]}:</b> ${p[1]}</li>`).join("")}</ul><p class="note" style="margin:6px 0 0">The Samagra Shiksha sports grant (Rs 5,000 to Rs 25,000 a year) can pay for these.</p></div>`:""}
+ ${tab==="space"?`<p style="margin:0">Games that fit a classroom, corridor or small yard, and Indian games that need no special kit.</p>
+ <div class="lbl">Fits a small space</div><div class="chips">${G.filter(g=>g.size===1&&g.io[0]).map(g=>`<span class="chip">${g.name}</span>`).join("")}</div>
+ <div class="lbl">Indian games, little or no kit</div><div class="chips">${G.filter(g=>g.fam==="indian"&&g.gear<=1).map(g=>`<span class="chip">${g.name}</span>`).join("")}</div>
+ <div class="card"><h2 style="font-size:22px">Multi-sport on one patch</h2><ul class="ul"><li>Paint overlapping lines for badminton, throwball, kho-kho and four square.</li><li>Portable goals and hoops on wheels, stored against a wall.</li><li>A rebound wall with targets for 6 children at once.</li><li>Rubber mats that roll out for kabaddi and yoga.</li></ul></div>
+ <button class="big" id="plansmall">Plan a small-space session</button>`:""}
+ ${tab==="ground"?`<div class="card"><h2 style="font-size:24px">Use a municipal ground in school hours</h2>${ckl("gr",["Find grounds near you: OpenCity has ward-by-ward playground data for Bengaluru","Walk to the 2 nearest and note when they're empty, usually weekday mornings","Contact the city corporation's ward office, Horticulture or Estate section","Send the letter below, with your timetable","Offer supervision, your own kit and clean-up, and a written agreement","Ask a nearby school with a ground to share theirs. Fit India's 5-star rating rewards schools that open grounds to others"])}</div>
+ <div class="row"><input id="scn" maxlength="40" placeholder="School name" value="${esc(S.scName||"")}"><input id="scg" maxlength="40" placeholder="Ground name" value="${esc(S.scGround||"")}"></div>
+ <div class="card"><h2 style="font-size:22px">Letter to the ward office</h2>${shareRow("cpy",tlet)}</div>
+ <p class="note">Bengaluru has no public booking system for its playgrounds, so this is done ground by ground.</p>`:""}
+ ${tab==="stay"?`<p style="margin:0">Let kids stay back, play at school, then get dropped home.</p>
+ <div class="lbl">Kids staying back</div>${stepper("tk",kids,"kids")}
+ <div class="lbl">Drop routes</div>${stepper("tr",routes,"routes")}
+ <div class="mix"><div class="dial"><small>Vans needed</small><b>${Math.max(vans,routes)}</b><small>About ${van} seats each</small></div><div class="dial"><small>Typical day</small><b>3:30 to 5:15 pm</b><small>Snack, play 75 min, drop by 6</small></div></div>
+ <div class="card"><h2 style="font-size:22px">Before you start</h2>${ckl("tb",["Written parent consent for each child, with who can pick up","A trained supervisor for every 20 children","A woman attendant on every van carrying girls","GPS on vans and a drop list parents can see","Water, snack and first-aid kit every day","A fee or sponsor that covers vans and supervisors"])}</div>`:""}
+ <button class="ghost" id="back">Where we play</button>`;
+ bindTabs(school);bindTicks();
+ const stp=(id,k,lo,hi,stepv)=>{if(!$(id+"m"))return;$(id+"m").onclick=()=>{S[k]=Math.max(lo,(S[k]||0)-stepv);save();school()};$(id+"p").onclick=()=>{S[k]=Math.min(hi,(S[k]||0)+stepv);save();school()}};
+ if(S.cls==null)S.cls=n;if(S.area==null)S.area=area;if(S.tbKids==null)S.tbKids=kids;if(S.tbRoutes==null)S.tbRoutes=routes;
+ stp("cl","cls",10,60,5);stp("ar","area",20,2000,10);stp("tk","tbKids",5,200,5);stp("tr","tbRoutes",1,20,1);
+ document.querySelectorAll(".tri [data-k=pmins]").forEach(b=>b.onclick=()=>{S.pmins=+b.dataset.v;save();school()});
+ if($("cpy"))copyBtn("cpy",tlet);
+ if($("scn")){const k=()=>{S.scName=clip($("scn").value,40);S.scGround=clip($("scg").value,40);save()};$("scn").onchange=()=>{k();school()};$("scg").onchange=()=>{k();school()}}
+ if($("plansmall"))$("plansmall").onclick=()=>{S.fac="pe";S.where="school";S.spot="class";applySpot();S.gear=1;S.when="during";S.mins=35;S.players=n;S.mode="fun";S.open="content";go("mix")};
+ $("back").onclick=()=>go("where");
+}
+
+// ================= Find kids to play with (parent-approved) =================
+const FAM_SAMPLE=[{n:"Anaya",age:9,g:"girl",sp:["badminton","football"],lv:2,sl:["eve","wkm"],area:"Same complex"},{n:"Kabir",age:10,g:"boy",sp:["cricket","football"],lv:2,sl:["eve"],area:"Same complex"},{n:"Diya",age:8,g:"girl",sp:["khokho","skating"],lv:1,sl:["wkm"],area:"Next lane"},
+ {n:"Ishaan",age:12,g:"boy",sp:["basketball"],lv:3,sl:["eve","wke"],area:"Next lane"},{n:"Meera",age:11,g:"girl",sp:["football","athletics"],lv:2,sl:["eve","wke"],area:"Same complex"},{n:"Arjun",age:9,g:"boy",sp:["badminton","cricket"],lv:1,sl:["wkm"],area:"Nearby park"},
+ {n:"Sara",age:10,g:"girl",sp:["badminton","throwball"],lv:2,sl:["eve"],area:"Nearby park"},{n:"Vihaan",age:13,g:"boy",sp:["football"],lv:3,sl:["wke"],area:"Nearby park"},{n:"Tara",age:12,g:"girl",sp:["basketball","frisbee"],lv:2,sl:["wke","eve"],area:"Same complex"}];
+const SLOTS2=[["eve","Weekday evenings"],["wkm","Weekend mornings"],["wke","Weekend evenings"]];
+function findkids(){
+ const P=S.prof||{n:"",age:10,g:"girl",sp:[],lv:2,sl:[],girlsOnly:false};S.prof=P;
+ const sports=G.filter(g=>g.sport);
+ const m=FAM_SAMPLE.filter(k=>Math.abs(k.age-P.age)<=2&&(!P.girlsOnly||k.g==="girl")).map(k=>{const ss=k.sp.filter(x=>P.sp.includes(x)),sl=k.sl.filter(x=>P.sl.includes(x));return {k,ss,sl,score:ss.length*2+sl.length+(Math.abs(k.lv-P.lv)<=1?1:0)}}).filter(x=>x.score>0&&x.sl.length).sort((a,b)=>b.score-a.score);
+ $("scr").innerHTML=`<h2 style="font-size:30px">Find kids to play with</h2>
+ <p class="tip">Parents set this up and approve every match. Kids see first names and age bands only, never addresses, and can't message each other.</p>
+ <div class="panel">
+ <label class="lbl" for="fkn">Child's first name</label><input id="fkn" maxlength="20" value="${esc(P.n)}" placeholder="First name only">
+ <div class="lbl">Age ${P.age}</div>${stepper("fa",P.age,"age")}
+ <div class="lbl">Girl or boy</div>${tri([["girl","Girl"],["boy","Boy"]],P.g,"fg")}
+ <div class="chips"><button class="chip" id="gonly" aria-pressed="${P.girlsOnly}">Girls-only squads</button></div>
+ <div class="lbl">Sports they like</div><div class="chips">${sports.map(g=>`<button class="chip" data-fs="${g.id}" aria-pressed="${P.sp.includes(g.id)}">${g.name}</button>`).join("")}</div>
+ <div class="lbl">Level</div>${tri(SKILL,P.lv,"flv")}
+ <div class="lbl">When they're free</div><div class="chips">${SLOTS2.map(([v,t])=>`<button class="chip" data-fsl="${v}" aria-pressed="${P.sl.includes(v)}">${t}</button>`).join("")}</div></div>
+ <div class="lbl">Squad matches · sample families for testing</div>
+ <div class="pl">${m.length?m.slice(0,5).map((x,i)=>`<div style="display:block"><b>${esc(x.k.n)}, ${x.k.age-(x.k.age%2)} to ${x.k.age-(x.k.age%2)+1}</b><p style="margin:4px 0">${x.ss.length?"Likes "+x.ss.map(id=>byId(id).name).join(", "):"Different sports"} · ${x.sl.map(s=>lab(SLOTS2,s)).join(", ")} · ${x.k.area}</p><button class="ghost" data-ask="${i}">${(S.asked||[]).includes(x.k.n)?"Request sent to their parent":"Ask their parent"}</button></div>`).join(""):`<div>Pick sports and free times to see matches.</div>`}</div>
+ <p class="note">In the real app, a request goes to the other child's parent, who says yes before anyone sees more. Squads of 3 or more friends make kids, and girls especially, more likely to keep playing.</p>
+ <button class="ghost" id="back">Home</button>`;
+ $("fkn").onchange=e=>{P.n=clip(e.target.value,20);save()};
+ const ag=d=>()=>{P.n=clip($("fkn").value,20);P.age=Math.max(5,Math.min(16,P.age+d));save();findkids()};$("fam").onclick=ag(-1);$("fap").onclick=ag(1);
+ document.querySelectorAll(".tri [data-k]").forEach(b=>b.onclick=()=>{P.n=clip($("fkn").value,20);const k=b.dataset.k;if(k==="fg")P.g=b.dataset.v;if(k==="flv")P.lv=+b.dataset.v;save();findkids()});
+ $("gonly").onclick=()=>{P.girlsOnly=!P.girlsOnly;save();findkids()};
+ document.querySelectorAll("[data-fs]").forEach(b=>b.onclick=()=>{const v=b.dataset.fs;P.sp=P.sp.includes(v)?P.sp.filter(x=>x!==v):P.sp.concat(v);save();findkids()});
+ document.querySelectorAll("[data-fsl]").forEach(b=>b.onclick=()=>{const v=b.dataset.fsl;P.sl=P.sl.includes(v)?P.sl.filter(x=>x!==v):P.sl.concat(v);save();findkids()});
+ document.querySelectorAll("[data-ask]").forEach(b=>b.onclick=()=>{const k=m[+b.dataset.ask].k;S.asked=(S.asked||[]).concat(k.n);save();findkids()});
+ $("back").onclick=()=>go("home");
+}
+
+// ================= Local tips from families =================
+const TIP_SAMPLE=[{t:"event",name:"Sunday open street",area:"HSR Layout",when:"Sundays 7 to 10 am",by:"parent",ok:3,sample:1},{t:"space",name:"New basketball hoop in the park",area:"Koramangala 4th Block",when:"Open all day",by:"kid",ok:1,sample:1},{t:"event",name:"Under-12 kho-kho trials",area:"Jayanagar",when:"Saturday 4 pm",by:"parent",ok:0,sample:1}];
+const TT=[["event","Event"],["space","New space"],["closed","Space closed or unsafe"]];
+function tips(){
+ const all=(S.tips||[]).concat(TIP_SAMPLE);const f=S.tipf||"all";
+ const shown=all.filter(x=>f==="all"||x.t===f);
+ $("scr").innerHTML=`<h2 style="font-size:30px">Local tips</h2>
+ <p style="margin:0">Families share events and play spaces near them. A tip is marked checked once 3 families confirm it.</p>
+ ${tabs(f,[["all","All"]].concat(TT),"tipf")}
+ <div class="pl">${shown.map((x,i)=>`<div style="display:block"><b>${esc(x.name)}</b><p style="margin:4px 0">${esc(lab(TT,x.t))} · ${esc(x.area)} · ${esc(x.when)}</p><span>${x.ok>=3?"Checked by 3 families":"Not checked yet, "+x.ok+" of 3"} · added by a ${x.by==="kid"?"kid, with a parent's OK":"parent"}${x.sample?" · sample":""}</span> <button class="ghost mini" data-ok="${all.indexOf(x)}">I've seen this</button></div>`).join("")||"<div>Nothing here yet.</div>"}</div>
+ <details class="panel"><summary class="lbl" style="cursor:pointer">Add a tip</summary>
+ ${tri(TT,S.tipt||"event","tipt")}
+ <input id="tn" maxlength="60" placeholder="What is it?"><input id="ta" maxlength="40" placeholder="Area, like a locality or complex"><input id="tw" maxlength="40" placeholder="When, like Sundays 7 am">
+ ${tri([["parent","I'm a parent"],["kid","I'm a kid"]],S.tipby||"parent","tipby")}
+ ${(S.tipby||"parent")==="kid"?`<p class="note">Kids: ask a parent before you add a tip. Don't add your home address or school name.</p>`:""}
+ <button class="ghost" id="tadd">Add tip</button></details>
+ <button class="ghost" id="back">Home</button>`;
+ bindTabs(tips);
+ const det=document.querySelector("details");if(S.topen)det.open=true;det.ontoggle=()=>{S.topen=det.open;save()};
+ document.querySelectorAll("details .tri [data-k]").forEach(b=>b.onclick=()=>{S[b.dataset.k]=b.dataset.v;save();tips()});
+ document.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{const x=all[+b.dataset.ok];x.ok=Math.min(3,x.ok+1);save();tips()});
+ $("tadd").onclick=()=>{const n=clip($("tn").value,60),a=clip($("ta").value,40),w=clip($("tw").value,40);if(!n||!a){$("tadd").textContent="Add what it is and the area";return}
+  S.tips=[{t:S.tipt||"event",name:n,area:a,when:w||"Any time",by:S.tipby||"parent",ok:0}].concat(S.tips||[]).slice(0,40);save();tips()};
+ $("back").onclick=()=>go("home");
+}
+
+// ================= Girls play =================
+const ROLE=[["P. V. Sindhu","Badminton"],["Mary Kom","Boxing"],["Mithali Raj","Cricket"],["Hima Das","Athletics"],["Rani Rampal","Hockey"],["Manika Batra","Table tennis"]];
+function girls(){
+ $("scr").innerHTML=`<h2 style="font-size:30px">Girls play</h2>
+ <div class="card"><h2 style="font-size:24px">Why girls play, and why they stop</h2>
+ <ul class="ul"><li>Kids play for fun and friends more than for winning.</li><li>Many girls stop in their early teens. By 14, girls drop out at about twice the rate of boys.</li><li>In a Sportz Village study in India, 72% agreed girls get teased for lacking strength or skill, and 64% of girls skipped cricket because their friends didn't play.</li><li>When school makes time for it, girls turn up. 45% of the 88,543 children in Sportz Village Foundation's 2024-25 school programme were girls.</li><li>The big reasons: feeling watched or judged, periods and puberty, chores and study pressure, and boys taking over the ground.</li></ul></div>
+ <div class="card"><h2 style="font-size:24px">What keeps girls playing</h2>${ckl("gp",["Play with friends: invite a squad of 3 or more girls together","Start with small-group games, so it works even if only 3 or 4 girls turn up","Girls-only time on the ground, so nobody gets pushed off","Try a girls-only league: one in Chennai runs across 18 public schools","Let girls choose the game and the team name","Celebrate showing up and trying, not only winning","No audience by default: play first, show off later if they want","Women coaches, PE teachers and older girls as captains","Parents who play too: girls with an active mum are twice as likely to play"])}</div>
+ <div class="card"><h2 style="font-size:24px">Periods and kit</h2><ul class="ul"><li>Light sessions are fine on period days. Walking games, yoga and skipping all count.</li><li>Dark shorts or track pants, a sports bra that fits, and a pad or cup that feels secure.</li><li>Know where the nearest toilet is before you start.</li><li>Agree a quiet signal with your coach or captain, so you can ease off without explaining. Many girl athletes say they can't talk to their coach about periods.</li><li>For parents and coaches: <a href="https://simplysport.in/reports/" target="_blank" rel="noopener">Simply Sport's free period guides</a>.</li><li>Feeling unwell? Skip the session. That's fine.</li></ul><p class="note" style="margin:6px 0 0">General tips, not medical advice. Captain doesn't save any health information.</p></div>
+ <div class="card"><h2 style="font-size:24px">Women who made it</h2><div class="meta">${ROLE.map(r=>`<span>${r[0]}, ${r[1].toLowerCase()}</span>`).join("")}</div></div>
+ <div class="row"><button class="big" id="gplan">Plan a girls' session</button></div>
+ <button class="ghost" id="gfind">Find girls to play with</button>
+ <button class="ghost" id="back">Home</button>`;
+ bindTicks();
+ $("gplan").onclick=()=>{S.gmix="girls";S.girls=S.players;S.mode="fun";S.mood=Math.min(S.mood,2);S.open="crew";go("mix")};
+ $("gfind").onclick=()=>{S.prof=S.prof||{n:"",age:10,g:"girl",sp:[],lv:2,sl:[],girlsOnly:true};S.prof.g="girl";S.prof.girlsOnly=true;go("findkids")};
+ $("back").onclick=()=>go("home");
+}
+
+const V={home,mix,list,game,play,done,blockers,bplan,pcall,pinvite,pmatch,sports,sport,where,street,apt,school,findkids,tips,girls};
+function go(v){S.view=v;save();head();(V[v]||home)();try{scrollTo(0,0)}catch(e){}}
+window.claude?.hot?.snapshot(()=>S);
+const start=d=>{if(d&&d.view)Object.assign(S,d);if(S.view==="play")S.view="game";if(!V[S.view])S.view="home";if((S.view==="game"||S.view==="list")&&!S.list.length)S.view="home";go(S.view)};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
