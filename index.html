@@ -11,6 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<script data-goatcounter="https://captain-play.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -266,10 +267,11 @@ function home(){
  <div class="row"><button class="ghost" id="gowh">Where we play</button><button class="ghost" id="gobk">What's stopping play?</button></div>
  <div class="row"><button class="ghost" id="gotip">Local tips</button><button class="ghost" id="gogirl">Girls play</button></div>
  <button class="ghost" id="gosp">Explore sports and pathways</button>
+ <button class="ghost" id="gofb">Tell us how it went</button>
  <div><div class="lbl">Leading as</div><div class="chips">${FAC.map(([v,t])=>`<button class="chip" data-fac="${v}" aria-pressed="${S.fac===v}">${t}</button>`).join("")}</div></div>
  <div><div class="lbl">Badges · ${got} of ${BD.length}</div><div class="badges">${BD.map(b=>`<figure class="${S.badges.includes(b[0])?"":"off"}" title="${b[2]}"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">${ico(b[0])}</svg>${b[1]}</figure>`).join("")}</div></div>
  <p class="note">${S.games} games run so far.</p>`;
- $("go").onclick=()=>go("mix");$("gocall").onclick=()=>go("pcall");$("gobk").onclick=()=>go("blockers");$("gosp").onclick=()=>go("sports");$("gofk").onclick=()=>go("findkids");$("gowh").onclick=()=>go("where");$("gotip").onclick=()=>go("tips");$("gogirl").onclick=()=>go("girls");
+ $("go").onclick=()=>go("mix");$("gocall").onclick=()=>go("pcall");$("gobk").onclick=()=>go("blockers");$("gosp").onclick=()=>go("sports");$("gofk").onclick=()=>go("findkids");$("gowh").onclick=()=>go("where");$("gotip").onclick=()=>go("tips");$("gogirl").onclick=()=>go("girls");$("gofb").onclick=()=>go("feedback");
  document.querySelectorAll("[data-fac]").forEach(b=>b.onclick=()=>{S.fac=b.dataset.fac;save();head();home()});
 }
 
@@ -985,6 +987,30 @@ function findkids(){
 // ================= Local tips from families =================
 const TIP_SAMPLE=[{t:"event",name:"Sunday open street",area:"HSR Layout",when:"Sundays 7 to 10 am",by:"parent",ok:3,sample:1},{t:"space",name:"New basketball hoop in the park",area:"Koramangala 4th Block",when:"Open all day",by:"kid",ok:1,sample:1},{t:"event",name:"Under-12 kho-kho trials",area:"Jayanagar",when:"Saturday 4 pm",by:"parent",ok:0,sample:1}];
 const TT=[["event","Event"],["space","New space"],["closed","Space closed or unsafe"]];
+function feedback(){
+ const F=S.fb=S.fb&&typeof S.fb==="object"?S.fb:{who:"parent",played:"yes",kids:"",liked:"",stop:"",again:"yes"};
+ const ch=(arr,key)=>`<div class="chips">${arr.map(([v,t])=>`<button class="chip" data-fb="${key}" data-v="${v}" aria-pressed="${F[key]===v}">${t}</button>`).join("")}</div>`;
+ $("scr").innerHTML=`<h2 style="font-size:30px">Tell us how it went</h2>
+ <p style="margin:0">Four quick questions. Your answers go into a WhatsApp message that you send yourself. Please don't add names, addresses or school names.</p>
+ <div class="lbl">I'm a</div>${ch([["parent","Parent"],["kid","Kid"],["coach","Coach or teacher"],["other","Other adult"]],"who")}
+ ${F.who==="kid"?`<p class="note">Kids: ask a parent before you send this.</p>`:""}
+ <div class="lbl">Did kids play with Captain?</div>${ch([["yes","Yes"],["bit","A little"],["no","Not yet"]],"played")}
+ <div class="lbl">How many kids played?</div><input id="fbk" inputmode="numeric" maxlength="3" placeholder="For example 8" value="${esc(F.kids)}">
+ <div class="lbl">What did they enjoy?</div><textarea id="fbl" rows="3" maxlength="400" placeholder="A game, a screen, anything">${esc(F.liked)}</textarea>
+ <div class="lbl">What got in the way?</div><textarea id="fbs" rows="3" maxlength="400" placeholder="Space, time, friends, the app itself">${esc(F.stop)}</textarea>
+ <div class="lbl">Would they use it again this week?</div>${ch([["yes","Yes"],["maybe","Maybe"],["no","No"]],"again")}
+ <button class="big" id="fbsend">Send on WhatsApp</button>
+ <button class="ghost" id="back">Home</button>`;
+ const keep=()=>{F.kids=$("fbk").value.replace(/[^0-9]/g,"").slice(0,3);F.liked=$("fbl").value;F.stop=$("fbs").value;save()};
+ document.querySelectorAll("[data-fb]").forEach(b=>b.onclick=()=>{keep();F[b.dataset.fb]=b.dataset.v;save();feedback()});
+ ["fbk","fbl","fbs"].forEach(i=>$(i).oninput=keep);
+ const L={who:{parent:"Parent",kid:"Kid",coach:"Coach or teacher",other:"Other adult"},played:{yes:"Yes",bit:"A little",no:"Not yet"},again:{yes:"Yes",maybe:"Maybe",no:"No"}};
+ $("fbsend").onclick=()=>{keep();
+  const t=["Captain feedback","From: "+L.who[F.who],"Kids played: "+L.played[F.played]+(F.kids?" ("+F.kids+" kids)":""),"Enjoyed: "+(F.liked.trim()||"-"),"Got in the way: "+(F.stop.trim()||"-"),"Use again this week: "+L.again[F.again]].join("\n");
+  try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:"feedback-sent",title:"Feedback sent",event:true})}catch(e){}
+  window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener")};
+ $("back").onclick=()=>go("home");
+}
 function tips(){
  const all=(S.tips||[]).concat(TIP_SAMPLE);const f=S.tipf||"all";
  const shown=all.filter(x=>f==="all"||x.t===f);
@@ -1026,8 +1052,8 @@ function girls(){
  $("back").onclick=()=>go("home");
 }
 
-const V={home,mix,list,game,play,done,blockers,bplan,pcall,pinvite,pmatch,sports,sport,where,street,apt,school,findkids,tips,girls};
-function go(v){S.view=v;save();head();(V[v]||home)();try{scrollTo(0,0)}catch(e){}}
+const V={home,mix,list,game,play,done,blockers,bplan,pcall,pinvite,pmatch,sports,sport,where,street,apt,school,findkids,tips,girls,feedback};
+function go(v){S.view=v;save();head();(V[v]||home)();try{scrollTo(0,0)}catch(e){}try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:"/screen/"+v,title:v})}catch(e){}}
 window.claude?.hot?.snapshot(()=>S);
 const start=d=>{if(d&&d.view)Object.assign(S,d);if(S.view==="play")S.view="game";if(!V[S.view])S.view="home";if((S.view==="game"||S.view==="list")&&!S.list.length)S.view="home";go(S.view)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
