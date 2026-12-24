@@ -991,7 +991,7 @@ function feedback(){
  const F=S.fb=S.fb&&typeof S.fb==="object"?S.fb:{who:"parent",played:"yes",kids:"",liked:"",stop:"",again:"yes"};
  const ch=(arr,key)=>`<div class="chips">${arr.map(([v,t])=>`<button class="chip" data-fb="${key}" data-v="${v}" aria-pressed="${F[key]===v}">${t}</button>`).join("")}</div>`;
  $("scr").innerHTML=`<h2 style="font-size:30px">Tell us how it went</h2>
- <p style="margin:0">Four quick questions. Your answers go into a WhatsApp message that you send yourself. Please don't add names, addresses or school names.</p>
+ <p style="margin:0">Five quick questions. Your answers go into a WhatsApp message that you send yourself. Please don't add names, addresses or school names.</p>
  <div class="lbl">I'm a</div>${ch([["parent","Parent"],["kid","Kid"],["coach","Coach or teacher"],["other","Other adult"]],"who")}
  ${F.who==="kid"?`<p class="note">Kids: ask a parent before you send this.</p>`:""}
  <div class="lbl">Did kids play with Captain?</div>${ch([["yes","Yes"],["bit","A little"],["no","Not yet"]],"played")}
